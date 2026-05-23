@@ -1,4 +1,4 @@
-# AetherDocs - AI Document Processing MVP
+# jaklens.ai - AI Document Processing MVP
 
 A highly premium, enterprise-grade AI Document Ingestion platform. AetherDocs processes invoices, receipts, and documents entirely on your local machine using **Ollama**, ensuring 100% data privacy with zero cloud dependencies.
 
