@@ -1,0 +1,81 @@
+{
+  "name": "aether-docs",
+  "version": "0.0.0",
+  "main": "main.js",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "electron:start": "electron .",
+    "build:desktop": "ng build --configuration=production && electron-builder --win",
+    "electron": "electron .",
+    "dev": "concurrently \"ng serve\" \"wait-on http://localhost:4200 && electron . --dev\""
+  },
+  "private": true,
+  "packageManager": "npm@11.6.2",
+  "dependencies": {
+    "@angular/common": "^21.2.0",
+    "@angular/compiler": "^21.2.0",
+    "@angular/core": "^21.2.0",
+    "@angular/forms": "^21.2.0",
+    "@angular/platform-browser": "^21.2.0",
+    "@angular/router": "^21.2.0",
+    "better-sqlite3": "^12.10.0",
+    "node-llama-cpp": "^3.18.1",
+    "pdfjs-dist": "^5.7.284",
+    "rxjs": "~7.8.0",
+    "sqlite3": "^6.0.1",
+    "tesseract.js": "^7.0.0",
+    "tslib": "^2.3.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@angular/build": "^21.2.11",
+    "@angular/cli": "^21.2.11",
+    "@angular/compiler-cli": "^21.2.0",
+    "@electron/rebuild": "^4.0.4",
+    "@tailwindcss/postcss": "^4.1.12",
+    "concurrently": "^9.2.1",
+    "electron": "^42.1.0",
+    "electron-builder": "^26.8.1",
+    "postcss": "^8.5.3",
+    "prettier": "^3.8.1",
+    "tailwindcss": "^4.1.12",
+    "typescript": "~5.9.2",
+    "wait-on": "^9.0.10"
+  },
+  "build": {
+    "appId": "com.jaslens.app",
+    "npmRebuild": false,
+    "productName": "jaslens.ai",
+    "files": [
+      "dist/aether-docs/**/*",
+      "main.js",
+      "preload.js"
+    ],
+    "extraResources": [
+      {
+        "from": "models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "to": "models/qwen2.5-1.5b-instruct-q4_k_m.gguf"
+      }
+    ],
+    "directories": {
+      "output": "dist-desktop"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "src/favicon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "jaslens.ai"
+    }
+  }
+}

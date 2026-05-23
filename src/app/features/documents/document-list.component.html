@@ -1,0 +1,366 @@
+<div class="space-y-6 animate-slide-up">
+
+  <!-- ── Manual Invoice Form Modal ── -->
+  <div
+    *ngIf="showManualForm"
+    class="fixed inset-0 z-50 flex items-center justify-center p-4"
+    (click)="closeManualForm()"
+  >
+    <div class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-3xl animate-slide-up" (click)="$event.stopPropagation()">
+      <app-manual-invoice-form (cancelled)="closeManualForm()"></app-manual-invoice-form>
+    </div>
+  </div>
+
+  <!-- Header Title -->
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-bold tracking-tight bg-gradient-to-r from-white via-slate-100 to-slate-400 bg-clip-text text-transparent">
+        Document Ledger
+      </h1>
+      <p class="text-sm text-slate-400">
+        Review, filter, and manually adjust invoice details parsed by jaslens.ai extraction models.
+      </p>
+    </div>
+
+    <!-- Header Action Buttons -->
+    <div class="flex items-center space-x-2 flex-wrap gap-y-2">
+
+      <!-- Export Excel -->
+      <button
+        (click)="exportExcel()"
+        [disabled]="isExporting"
+        class="inline-flex items-center justify-center px-3.5 py-2 text-xs font-semibold rounded-lg border border-emerald-500/25 bg-emerald-500/10 hover:bg-emerald-600 hover:border-transparent text-emerald-400 hover:text-white transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+        title="Export visible invoices to Excel"
+      >
+        <svg *ngIf="!isExporting" class="w-3.5 h-3.5 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+        </svg>
+        <svg *ngIf="isExporting" class="animate-spin w-3.5 h-3.5 mr-1.5" viewBox="0 0 24 24" fill="none">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+        </svg>
+        {{ isExporting ? 'Exporting...' : 'Export Excel' }}
+      </button>
+
+      <!-- Add Manual Invoice -->
+      <button
+        (click)="openManualForm()"
+        class="inline-flex items-center justify-center px-3.5 py-2 text-xs font-semibold rounded-lg border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-all"
+        title="Create an invoice manually without uploading a file"
+      >
+        <svg class="w-3.5 h-3.5 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+        </svg>
+        Add Manually
+      </button>
+
+      <!-- Upload File -->
+      <a
+        routerLink="/upload"
+        class="inline-flex items-center justify-center px-4 py-2 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white shadow-[0_0_15px_rgba(99,102,241,0.35)] transition-all duration-200"
+      >
+        <svg class="w-3.5 h-3.5 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+        </svg>
+        Upload File
+      </a>
+
+    </div>
+  </div>
+
+  <!-- Export status toast -->
+  <div
+    *ngIf="exportMsg"
+    class="text-xs px-4 py-2.5 rounded-lg animate-fade-in"
+    [ngClass]="exportMsg.startsWith('✅') ? 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/20' : 'text-rose-400 bg-rose-500/10 border border-rose-500/20'"
+  >
+    {{ exportMsg }}
+  </div>
+
+  <!-- Filters & Search Bar Section -->
+  <div class="grid grid-cols-1 gap-4 sm:flex sm:items-center sm:justify-between">
+    <!-- Tab Selectors (Horizontal Scrollable on Mobile) -->
+    <div class="flex items-center space-x-1.5 overflow-x-auto pb-1.5 sm:pb-0 scrollbar-none">
+      <button 
+        (click)="setTab('all')"
+        [class]="activeTab === 'all' ? 'bg-slate-800 text-white border-slate-700' : 'text-slate-400 hover:text-white border-transparent hover:bg-slate-900/50'"
+        class="px-3.5 py-1.5 text-xs font-semibold rounded-lg border transition-all duration-200 whitespace-nowrap focus:outline-none"
+      >
+        All
+      </button>
+      <button 
+        (click)="setTab('uploaded')"
+        [class]="activeTab === 'uploaded' ? 'bg-blue-500/15 text-blue-400 border-blue-500/20' : 'text-slate-400 hover:text-white border-transparent hover:bg-slate-900/50'"
+        class="px-3.5 py-1.5 text-xs font-semibold rounded-lg border transition-all duration-200 whitespace-nowrap focus:outline-none"
+      >
+        Uploaded
+      </button>
+      <button 
+        (click)="setTab('processing')"
+        [class]="activeTab === 'processing' ? 'bg-amber-500/15 text-amber-400 border-amber-500/20' : 'text-slate-400 hover:text-white border-transparent hover:bg-slate-900/50'"
+        class="px-3.5 py-1.5 text-xs font-semibold rounded-lg border transition-all duration-200 whitespace-nowrap focus:outline-none"
+      >
+        Processing
+      </button>
+      <button 
+        (click)="setTab('extracted')"
+        [class]="activeTab === 'extracted' ? 'bg-violet-500/15 text-violet-400 border-violet-500/20' : 'text-slate-400 hover:text-white border-transparent hover:bg-slate-900/50'"
+        class="px-3.5 py-1.5 text-xs font-semibold rounded-lg border transition-all duration-200 whitespace-nowrap focus:outline-none"
+      >
+        AI Extracted
+      </button>
+      <button 
+        (click)="setTab('approved')"
+        [class]="activeTab === 'approved' ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/20' : 'text-slate-400 hover:text-white border-transparent hover:bg-slate-900/50'"
+        class="px-3.5 py-1.5 text-xs font-semibold rounded-lg border transition-all duration-200 whitespace-nowrap focus:outline-none"
+      >
+        Approved
+      </button>
+      <button 
+        (click)="setTab('rejected')"
+        [class]="activeTab === 'rejected' ? 'bg-rose-500/15 text-rose-400 border-rose-500/20' : 'text-slate-400 hover:text-white border-transparent hover:bg-slate-900/50'"
+        class="px-3.5 py-1.5 text-xs font-semibold rounded-lg border transition-all duration-200 whitespace-nowrap focus:outline-none"
+      >
+        Rejected
+      </button>
+    </div>
+
+    <!-- Search Input (Right aligned on desktop) -->
+    <div class="relative w-full sm:max-w-xs">
+      <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-500">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </span>
+      <input 
+        type="text" 
+        [(ngModel)]="searchString"
+        (ngModelChange)="onSearchChange()"
+        placeholder="Search filename or vendor..." 
+        class="w-full pl-9 pr-9 py-1.5 text-xs rounded-lg glass-input focus:ring-1 focus:ring-indigo-500/40"
+      />
+      <!-- Clear search button -->
+      <button 
+        *ngIf="searchString"
+        (click)="clearSearch()"
+        class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-500 hover:text-slate-300"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Document Table -->
+  <div class="glass-panel rounded-xl overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="border-b border-slate-800/50 bg-slate-900/20 text-slate-400 text-[11px] font-semibold tracking-wider uppercase">
+            <th class="py-3 px-6">File Name</th>
+            <th class="py-3 px-6 hidden sm:table-cell">Vendor</th>
+            <th class="py-3 px-6 hidden md:table-cell">Ingested Date</th>
+            <th class="py-3 px-6">Total Amount</th>
+            <th class="py-3 px-6">Status</th>
+            <th class="py-3 px-6 hidden lg:table-cell">Confidence</th>
+            <th class="py-3 px-6 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/40 text-xs">
+          
+          <tr 
+            *ngFor="let doc of filteredDocuments$ | async" 
+            class="hover:bg-slate-900/30 transition-colors cursor-pointer group"
+            [routerLink]="['/documents', doc.id]"
+          >
+            <!-- Filename details -->
+            <td class="py-4 px-6 font-medium text-slate-200">
+              <div class="flex items-center space-x-3">
+                <div class="p-2 rounded bg-slate-900 border border-slate-800 text-indigo-400">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <p class="truncate text-slate-200 group-hover:text-indigo-400 transition-colors max-w-[150px] sm:max-w-xs">{{ doc.fileName }}</p>
+                  <p class="text-[10px] text-slate-500 font-normal mt-0.5">{{ doc.fileSize | fileSize }}</p>
+                </div>
+              </div>
+            </td>
+
+            <!-- Vendor -->
+            <td class="py-4 px-6 text-slate-300 font-medium hidden sm:table-cell max-w-[150px] truncate">
+              {{ doc.vendor || 'Analyzing Vendor...' }}
+            </td>
+
+            <!-- Date -->
+            <td class="py-4 px-6 text-slate-400 hidden md:table-cell">
+              {{ doc.createdAt | date:'mediumDate' }}
+            </td>
+
+            <!-- Amount -->
+            <td class="py-4 px-6 font-semibold text-slate-200">
+              <div *ngIf="doc.amount > 0; else emptyAmt">
+                {{ doc.amount | currency:doc.currency:'symbol':'1.2-2' }}
+              </div>
+              <ng-template #emptyAmt>
+                <span class="text-slate-500 font-normal italic">Pending AI</span>
+              </ng-template>
+            </td>
+
+            <!-- Status badge and processing progress percentage bar -->
+            <td class="py-4 px-6">
+              <div class="flex flex-col space-y-1" *ngIf="doc.status === 'processing' || getProcessingProgress(doc.id) > 0; else normalBadge">
+                <div class="flex items-center space-x-1.5 text-[10px] font-semibold text-amber-400">
+                  <svg class="animate-spin h-3.5 w-3.5 text-amber-500" viewBox="0 0 24 24" fill="none">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                  </svg>
+                  <span>Processing... {{ getProcessingProgress(doc.id) }}%</span>
+                </div>
+                <div class="w-20 bg-slate-900 border border-slate-800 rounded-full h-1 overflow-hidden">
+                  <div class="bg-amber-500 h-full rounded-full transition-all duration-200" [style.width.%]="getProcessingProgress(doc.id)"></div>
+                </div>
+              </div>
+              <ng-template #normalBadge>
+                <div *ngIf="doc.status === 'queued'; else justBadge" class="flex flex-col space-y-0.5">
+                  <app-status-badge [status]="doc.status"></app-status-badge>
+                  <span class="text-[9px] font-semibold font-mono text-indigo-400/90 tracking-wide pl-1 animate-pulse-slow">
+                    #{{ getQueuePosition(doc.id) }} in line
+                  </span>
+                </div>
+                <ng-template #justBadge>
+                  <div class="flex flex-col space-y-1">
+                    <app-status-badge [status]="doc.status"></app-status-badge>
+                    <!-- Linked to tracker badge -->
+                    <span
+                      *ngIf="doc.linkedTransactionId"
+                      class="inline-flex items-center space-x-1 px-1.5 py-0.5 rounded text-[9px] font-semibold bg-indigo-500/15 text-indigo-400 border border-indigo-500/25"
+                      [title]="'Linked to transaction: ' + doc.linkedTransactionId"
+                    >
+                      <svg class="w-2.5 h-2.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                      </svg>
+                      <span>In Tracker</span>
+                    </span>
+                  </div>
+                </ng-template>
+              </ng-template>
+            </td>
+
+            <!-- Confidence percentage (desktop only) -->
+            <td class="py-4 px-6 font-medium hidden lg:table-cell">
+              <div class="flex items-center space-x-2" *ngIf="doc.confidenceScore !== undefined; else noScore">
+                <span class="text-slate-300">{{ doc.confidenceScore }}%</span>
+                <div class="w-16 bg-slate-900 border border-slate-800 rounded-full h-1.5 overflow-hidden">
+                  <div 
+                    class="h-full rounded-full"
+                    [class.bg-emerald-500]="doc.confidenceScore >= 95"
+                    [class.bg-violet-500]="doc.confidenceScore >= 90 && doc.confidenceScore < 95"
+                    [class.bg-rose-500]="doc.confidenceScore < 90"
+                    [style.width.%]="doc.confidenceScore"
+                  ></div>
+                </div>
+              </div>
+              <ng-template #noScore>
+                <span class="text-slate-600">-</span>
+              </ng-template>
+            </td>
+
+            <!-- Action buttons -->
+            <td class="py-4 px-6 text-right" (click)="$event.stopPropagation()">
+              <div class="flex items-center justify-end space-x-1.5">
+                
+                <!-- 1. Process Document AI Button (Only shown if 'uploaded') -->
+                <button 
+                  *ngIf="doc.status === 'uploaded'"
+                  (click)="runAIExtraction($event, doc.id)"
+                  [disabled]="processingStates[doc.id]"
+                  title="Run jaslens.ai AI Engine"
+                  class="p-1.5 rounded bg-indigo-600/10 border border-indigo-500/20 text-indigo-400 hover:text-white hover:bg-indigo-600 transition-colors focus:outline-none disabled:opacity-50"
+                >
+                  <span *ngIf="processingStates[doc.id]" class="flex items-center">
+                    <svg class="animate-spin w-3.5 h-3.5" viewBox="0 0 24 24" fill="none">
+                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                  </span>
+                  <svg *ngIf="!processingStates[doc.id]" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </button>
+
+                <!-- 2. Approve Invoice Button (Only shown if 'extracted') -->
+                <button 
+                  *ngIf="doc.status === 'extracted'"
+                  (click)="quickApprove($event, doc.id)"
+                  title="Quick Approve Invoice"
+                  class="p-1.5 rounded bg-emerald-600/10 border border-emerald-500/20 text-emerald-400 hover:text-white hover:bg-emerald-600 transition-colors focus:outline-none"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7" />
+                  </svg>
+                </button>
+
+                <!-- 3. Reject Invoice Button (Only shown if 'extracted') -->
+                <button 
+                  *ngIf="doc.status === 'extracted'"
+                  (click)="quickReject($event, doc.id)"
+                  title="Quick Reject Invoice"
+                  class="p-1.5 rounded bg-rose-600/10 border border-rose-500/20 text-rose-400 hover:text-white hover:bg-rose-600 transition-colors focus:outline-none"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+
+                <!-- 4. Review / Details Redirect -->
+                <a 
+                  [routerLink]="['/documents', doc.id]"
+                  title="View File OCR Details"
+                  class="p-1.5 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                </a>
+
+                <!-- 5. Delete Document Button (Always visible) -->
+                <button 
+                  (click)="deleteDoc($event, doc.id, doc.fileName)"
+                  title="Delete Document Permanently"
+                  class="p-1.5 rounded bg-red-600/10 border border-red-500/20 text-red-400 hover:text-white hover:bg-red-600 transition-colors focus:outline-none"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
+
+              </div>
+            </td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Empty/Filtered out state -->
+    <div class="px-6 py-16 text-center" *ngIf="(filteredDocuments$ | async)?.length === 0">
+      <svg class="mx-auto h-12 w-12 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0a2 2 0 01-2 2H6a2 2 0 01-2-2m16 0V9a2 2 0 00-2-2H6a2 2 0 00-2 2v2m16 4h-3.88a2 2 0 00-1.5.68l-1.24 1.44a2 2 0 01-3 0l-1.24-1.44a2 2 0 00-1.5-.68H4" />
+      </svg>
+      <h3 class="mt-4 text-sm font-semibold text-slate-200">No matching invoices</h3>
+      <p class="mt-2 text-xs text-slate-400">We couldn't find any invoices matching your selected tab filter or query.</p>
+      <button 
+        (click)="clearSearch(); setTab('all')"
+        class="mt-4 inline-flex items-center text-xs font-semibold text-indigo-400 hover:text-indigo-300"
+      >
+        Clear active filters
+      </button>
+    </div>
+  </div>
+
+</div>

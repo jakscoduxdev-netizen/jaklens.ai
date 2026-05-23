@@ -1,0 +1,25 @@
+<div class="flex h-screen overflow-hidden bg-slate-950 text-slate-100">
+  
+  <!-- Adaptive Side Drawer -->
+  <app-nav-sidebar 
+    [isOpen]="isSidebarOpen" 
+    (closeSidebar)="closeSidebar()"
+  ></app-nav-sidebar>
+
+  <!-- Primary Workspace Wrapper -->
+  <div class="flex flex-col flex-1 min-w-0 overflow-hidden relative">
+    
+    <!-- Luxury Background Decorative Blurs -->
+    <div class="absolute top-[-10%] left-[20%] w-[500px] h-[500px] rounded-full bg-indigo-600/5 blur-[120px] pointer-events-none"></div>
+    <div class="absolute bottom-[-10%] right-[10%] w-[600px] h-[600px] rounded-full bg-violet-600/5 blur-[140px] pointer-events-none"></div>
+
+    <!-- Global Action Header -->
+    <app-header (toggleSidebar)="toggleSidebar()"></app-header>
+
+    <!-- Scrollable Route Workspace -->
+    <main class="flex-1 overflow-y-auto p-6 md:p-8 relative z-10">
+      <router-outlet></router-outlet>
+    </main>
+
+  </div>
+</div>

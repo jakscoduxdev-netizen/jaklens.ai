@@ -1,0 +1,469 @@
+<div class="space-y-8 animate-slide-up">
+  
+  <!-- Dashboard Title -->
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-bold tracking-tight bg-gradient-to-r from-white via-slate-100 to-slate-400 bg-clip-text text-transparent">
+        Ingestion & Workflow
+      </h1>
+      <p class="text-sm text-slate-400">
+        Monitor real-time optical parsing, AI extraction metrics, and automated routing queues.
+      </p>
+    </div>
+    
+    <!-- Action Trigger -->
+    <a 
+      routerLink="/upload" 
+      class="inline-flex items-center justify-center px-4 py-2 text-sm font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white shadow-[0_0_15px_rgba(99,102,241,0.35)] transition-all duration-200"
+    >
+      <svg class="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+      </svg>
+      Upload Invoices
+    </a>
+  </div>
+
+  <!-- KPI Grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    
+    <!-- Card 1: Total Docs -->
+    <div class="glass-panel p-6 rounded-xl flex items-center space-x-4 relative overflow-hidden group">
+      <div class="p-3 rounded-lg bg-slate-900 border border-slate-800 text-indigo-400 group-hover:text-indigo-300 transition-colors">
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+      </div>
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Ingested</p>
+        <h3 class="text-2xl font-bold text-white mt-1">{{ totalCount$ | async }}</h3>
+      </div>
+      <div class="absolute bottom-0 right-0 w-24 h-24 bg-indigo-600/5 rounded-full blur-xl group-hover:bg-indigo-600/10 transition-colors"></div>
+    </div>
+
+    <!-- Card 2: Pending Action -->
+    <div class="glass-panel p-6 rounded-xl flex items-center space-x-4 relative overflow-hidden group">
+      <div class="p-3 rounded-lg bg-slate-900 border border-slate-800 text-amber-400 group-hover:text-amber-300 transition-colors">
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Pending Review</p>
+        <h3 class="text-2xl font-bold text-white mt-1">{{ pendingCount$ | async }}</h3>
+      </div>
+      <div class="absolute bottom-0 right-0 w-24 h-24 bg-amber-500/5 rounded-full blur-xl group-hover:bg-amber-500/10 transition-colors"></div>
+    </div>
+
+    <!-- Card 3: Total Approved USD -->
+    <div class="glass-panel p-6 rounded-xl flex items-center space-x-4 relative overflow-hidden group">
+      <div class="p-3 rounded-lg bg-slate-900 border border-slate-800 text-emerald-400 group-hover:text-emerald-300 transition-colors">
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Approved Volume</p>
+        <h3 class="text-2xl font-bold text-white mt-1">
+          {{ (totalApprovedUSD$ | async) | currency:'USD':'symbol':'1.2-2' }}
+        </h3>
+      </div>
+      <div class="absolute bottom-0 right-0 w-24 h-24 bg-emerald-500/5 rounded-full blur-xl group-hover:bg-emerald-500/10 transition-colors"></div>
+    </div>
+
+    <!-- Card 4: AI Avg Confidence -->
+    <div class="glass-panel p-6 rounded-xl flex items-center space-x-4 relative overflow-hidden group">
+      <div class="p-3 rounded-lg bg-slate-900 border border-slate-800 text-violet-400 group-hover:text-violet-300 transition-colors">
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+        </svg>
+      </div>
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">AI Avg Accuracy</p>
+        <h3 class="text-2xl font-bold text-white mt-1">{{ avgConfidence$ | async }}%</h3>
+      </div>
+      <div class="absolute bottom-0 right-0 w-24 h-24 bg-violet-600/5 rounded-full blur-xl group-hover:bg-violet-600/10 transition-colors"></div>
+    </div>
+
+  </div>
+
+  <!-- Dashboard Main Grid (Charts & Status Distribution) -->
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    
+    <!-- Status Distribution CSS Chart -->
+    <div class="glass-panel p-6 rounded-xl lg:col-span-2">
+      <h3 class="text-sm font-semibold text-slate-200 mb-6 flex items-center">
+        <svg class="w-4 h-4 text-indigo-400 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+        AI Pipeline Status Allocation
+      </h3>
+
+      <div class="space-y-4" *ngIf="documents$ | async as docs">
+        <!-- Compute distributions -->
+        <div class="flex items-center justify-between text-xs text-slate-400">
+          <span>Lifecycle Phases</span>
+          <span>Distribution Ratio</span>
+        </div>
+
+        <!-- 1. Approved -->
+        <div>
+          <div class="flex justify-between text-xs mb-1.5">
+            <span class="text-emerald-400 font-medium flex items-center">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-2"></span> Approved
+            </span>
+            <span class="text-slate-300 font-semibold">
+              {{ (approvedCount$ | async) }} / {{ docs.length }}
+            </span>
+          </div>
+          <div class="w-full bg-slate-900 border border-slate-800 rounded-full h-2 overflow-hidden">
+            <div 
+              class="bg-emerald-500 h-full rounded-full transition-all duration-1000 shadow-[0_0_8px_rgba(16,185,129,0.4)]"
+              [style.width.%]="docs.length > 0 ? ((approvedCount$ | async) || 0) / docs.length * 100 : 0"
+            ></div>
+          </div>
+        </div>
+
+        <!-- 2. Extracted (Pending Review) -->
+        <div>
+          <div class="flex justify-between text-xs mb-1.5">
+            <span class="text-violet-400 font-medium flex items-center">
+              <span class="w-1.5 h-1.5 rounded-full bg-violet-400 mr-2"></span> Extracted (Awaiting Review)
+            </span>
+            <span class="text-slate-300 font-semibold">
+              {{ (pendingCount$ | async) }} / {{ docs.length }}
+            </span>
+          </div>
+          <div class="w-full bg-slate-900 border border-slate-800 rounded-full h-2 overflow-hidden">
+            <div 
+              class="bg-violet-500 h-full rounded-full transition-all duration-1000 shadow-[0_0_8px_rgba(139,92,246,0.4)]"
+              [style.width.%]="docs.length > 0 ? ((pendingCount$ | async) || 0) / docs.length * 100 : 0"
+            ></div>
+          </div>
+        </div>
+
+        <!-- 3. Processing -->
+        <div>
+          <div class="flex justify-between text-xs mb-1.5">
+            <span class="text-amber-400 font-medium flex items-center">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 mr-2 animate-ping"></span> AI Active Processing
+            </span>
+            <span class="text-slate-300 font-semibold">
+              {{ (processingCount$ | async) }} / {{ docs.length }}
+            </span>
+          </div>
+          <div class="w-full bg-slate-900 border border-slate-800 rounded-full h-2 overflow-hidden">
+            <div 
+              class="bg-amber-500 h-full rounded-full transition-all duration-1000 shadow-[0_0_8px_rgba(245,158,11,0.4)]"
+              [style.width.%]="docs.length > 0 ? ((processingCount$ | async) || 0) / docs.length * 100 : 0"
+            ></div>
+          </div>
+        </div>
+
+        <!-- 4. Rejected -->
+        <div>
+          <div class="flex justify-between text-xs mb-1.5">
+            <span class="text-rose-400 font-medium flex items-center">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-400 mr-2"></span> Rejected
+            </span>
+            <span class="text-slate-300 font-semibold">
+              {{ (rejectedCount$ | async) }} / {{ docs.length }}
+            </span>
+          </div>
+          <div class="w-full bg-slate-900 border border-slate-800 rounded-full h-2 overflow-hidden">
+            <div 
+              class="bg-rose-500 h-full rounded-full transition-all duration-1000 shadow-[0_0_8px_rgba(244,63,94,0.4)]"
+              [style.width.%]="docs.length > 0 ? ((rejectedCount$ | async) || 0) / docs.length * 100 : 0"
+            ></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- AI Engine Active Status / Stats -->
+    <div class="glass-panel p-6 rounded-xl flex flex-col justify-between">
+      <div>
+        <h3 class="text-sm font-semibold text-slate-200 mb-2 flex items-center">
+          <svg class="w-4 h-4 text-indigo-400 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          Parser Orchestration
+        </h3>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          The neural network optical parsing layers scan all uploaded documentation for invoice metadata matches.
+        </p>
+
+        <!-- Stats details -->
+        <div class="mt-6 space-y-3.5">
+          <div class="flex justify-between text-xs">
+            <span class="text-slate-400">Total File Volume Ingested:</span>
+            <span class="text-slate-200 font-semibold" *ngIf="documents$ | async as docs">
+              <!-- Let's assume total file size -->
+              2.4 MB
+            </span>
+          </div>
+          <div class="flex justify-between text-xs">
+            <span class="text-slate-400">OCR Extraction Target:</span>
+            <span class="text-indigo-400 font-semibold">JSON Structures (XML match)</span>
+          </div>
+          <div class="flex justify-between text-xs">
+            <span class="text-slate-400">Confidence Threshold Guard:</span>
+            <span class="text-emerald-400 font-semibold">> 85% Auto-Extract</span>
+          </div>
+          <div class="flex justify-between text-xs">
+            <span class="text-slate-400">Current Queue Load:</span>
+            <span class="text-slate-200 font-semibold flex items-center">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 mr-1.5 animate-pulse"></span>
+              Optimized (0ms latency)
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-slate-800/80">
+        <a 
+          routerLink="/documents" 
+          class="inline-flex items-center justify-center w-full px-4 py-2 text-xs font-semibold rounded-lg border border-slate-800 hover:border-indigo-500/30 hover:bg-indigo-500/10 text-slate-300 hover:text-indigo-400 transition-all duration-200"
+        >
+          View Full Document Grid
+          <svg class="w-3 h-3 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Recent Ingestions Grid (Responsive Table) -->
+  <div class="glass-panel rounded-xl overflow-hidden">
+    <div class="px-6 py-5 border-b border-slate-800/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <h3 class="text-sm font-semibold text-slate-200">Recent Ingestions</h3>
+        <p class="text-xs text-slate-400 mt-0.5">A dynamic logs feed containing recently uploaded document queues.</p>
+      </div>
+      <a 
+        routerLink="/documents" 
+        class="text-xs font-semibold text-indigo-400 hover:text-indigo-300 flex items-center self-start sm:self-auto"
+      >
+        Filter all invoices
+        <svg class="w-3.5 h-3.5 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- Responsive Table -->
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="border-b border-slate-800/50 bg-slate-900/20 text-slate-400 text-[11px] font-semibold tracking-wider uppercase">
+            <th class="py-3 px-6">File Name</th>
+            <th class="py-3 px-6 hidden sm:table-cell">Vendor</th>
+            <th class="py-3 px-6">Grand Total</th>
+            <th class="py-3 px-6">Status</th>
+            <th class="py-3 px-6 hidden md:table-cell">AI Confidence</th>
+            <th class="py-3 px-6 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/40 text-xs">
+          
+          <tr 
+            *ngFor="let doc of recentDocs$ | async" 
+            class="hover:bg-slate-900/30 transition-colors cursor-pointer group"
+            [routerLink]="['/documents', doc.id]"
+          >
+            <!-- File details -->
+            <td class="py-4 px-6 font-medium text-slate-200">
+              <div class="flex items-center space-x-3">
+                <div class="p-2 rounded bg-slate-900 border border-slate-800 text-indigo-400">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <p class="truncate text-slate-200 group-hover:text-indigo-400 transition-colors max-w-[140px] xs:max-w-[200px] sm:max-w-xs">{{ doc.fileName }}</p>
+                  <p class="text-[10px] text-slate-500 font-normal mt-0.5">{{ doc.fileSize | fileSize }}</p>
+                </div>
+              </div>
+            </td>
+
+            <!-- Vendor -->
+            <td class="py-4 px-6 text-slate-300 font-medium hidden sm:table-cell truncate max-w-[150px]">
+              {{ doc.vendor || 'Analyzing Vendor...' }}
+            </td>
+
+            <!-- Total -->
+            <td class="py-4 px-6 font-semibold text-slate-200">
+              <div *ngIf="doc.amount > 0; else nullAmount">
+                {{ doc.amount | currency:doc.currency:'symbol':'1.2-2' }}
+              </div>
+              <ng-template #nullAmount>
+                <span class="text-slate-500 font-normal italic">Pending extraction</span>
+              </ng-template>
+            </td>
+
+            <!-- Status Badge -->
+            <td class="py-4 px-6">
+              <app-status-badge [status]="doc.status"></app-status-badge>
+            </td>
+
+            <!-- AI Confidence -->
+            <td class="py-4 px-6 font-medium hidden md:table-cell">
+              <div class="flex items-center space-x-2" *ngIf="doc.confidenceScore !== undefined; else noConfidence">
+                <span class="text-slate-300">{{ doc.confidenceScore }}%</span>
+                <div class="w-16 bg-slate-900 border border-slate-800 rounded-full h-1.5 overflow-hidden hidden lg:block">
+                  <div 
+                    class="h-full rounded-full"
+                    [class.bg-emerald-500]="doc.confidenceScore >= 95"
+                    [class.bg-violet-500]="doc.confidenceScore >= 90 && doc.confidenceScore < 95"
+                    [class.bg-rose-500]="doc.confidenceScore < 90"
+                    [style.width.%]="doc.confidenceScore"
+                  ></div>
+                </div>
+              </div>
+              <ng-template #noConfidence>
+                <span class="text-slate-600">-</span>
+              </ng-template>
+            </td>
+
+            <!-- Actions buttons -->
+            <td class="py-4 px-6 text-right" (click)="$event.stopPropagation()">
+              <div class="flex items-center justify-end space-x-1.5">
+                
+                <!-- 1. Process Document AI Button (Only shown if 'uploaded') -->
+                <button 
+                  *ngIf="doc.status === 'uploaded'"
+                  (click)="runAIExtraction($event, doc.id)"
+                  [disabled]="processingStates[doc.id]"
+                  title="Run jaslens.ai AI Engine"
+                  class="p-1.5 rounded bg-indigo-600/10 border border-indigo-500/20 text-indigo-400 hover:text-white hover:bg-indigo-600 transition-colors focus:outline-none disabled:opacity-50"
+                >
+                  <span *ngIf="processingStates[doc.id]" class="flex items-center">
+                    <svg class="animate-spin w-3.5 h-3.5" viewBox="0 0 24 24" fill="none">
+                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                  </span>
+                  <svg *ngIf="!processingStates[doc.id]" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </button>
+
+                <!-- 2. Approve Invoice Button (Only shown if 'extracted') -->
+                <button 
+                  *ngIf="doc.status === 'extracted'"
+                  (click)="quickApprove($event, doc.id)"
+                  title="Quick Approve Invoice"
+                  class="p-1.5 rounded bg-emerald-600/10 border border-emerald-500/20 text-emerald-400 hover:text-white hover:bg-emerald-600 transition-colors focus:outline-none"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7" />
+                  </svg>
+                </button>
+
+                <!-- 3. Reject Invoice Button (Only shown if 'extracted') -->
+                <button 
+                  *ngIf="doc.status === 'extracted'"
+                  (click)="quickReject($event, doc.id)"
+                  title="Quick Reject Invoice"
+                  class="p-1.5 rounded bg-rose-600/10 border border-rose-500/20 text-rose-400 hover:text-white hover:bg-rose-600 transition-colors focus:outline-none"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+
+                <!-- 4. Review / Details Redirect -->
+                <a 
+                  [routerLink]="['/documents', doc.id]"
+                  title="View File OCR Details"
+                  class="p-1.5 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                </a>
+
+              </div>
+            </td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Empty state -->
+    <div class="px-6 py-12 text-center" *ngIf="(recentDocs$ | async)?.length === 0">
+      <svg class="mx-auto h-10 w-10 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+      </svg>
+      <h3 class="mt-4 text-sm font-semibold text-slate-200">No recent documents</h3>
+      <p class="mt-2 text-xs text-slate-400">Start by uploading PDF bills or images in the upload portal.</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <!-- DEMO TOOLKIT — remove this section before production release          -->
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <div class="glass-panel rounded-xl p-5 border border-amber-500/20 bg-amber-500/5 space-y-4">
+
+    <div class="flex items-center space-x-2">
+      <span class="px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-400 border border-amber-500/30">DEV ONLY</span>
+      <h3 class="text-sm font-bold text-white">Demo Data Toolkit</h3>
+      <p class="text-xs text-slate-500">— remove before production</p>
+    </div>
+
+    <!-- Transactions row -->
+    <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800/60">
+      <div>
+        <p class="text-xs font-semibold text-slate-300 mb-0.5">📊 Transactions</p>
+        <p class="text-[11px] text-slate-500">130+ records across Dec 2024 – May 2025 (expenses &amp; income)</p>
+      </div>
+      <div class="flex items-center space-x-2">
+        <button (click)="loadDemoData()" [disabled]="demoLoading"
+          class="inline-flex items-center px-3 py-1.5 text-xs font-bold rounded-lg bg-amber-500/15 hover:bg-amber-500 border border-amber-500/40 text-amber-400 hover:text-white hover:border-transparent transition-all focus:outline-none disabled:opacity-50">
+          <svg *ngIf="demoLoading" class="animate-spin w-3 h-3 mr-1" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>
+          <svg *ngIf="!demoLoading" class="w-3 h-3 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          Add
+        </button>
+        <button (click)="resetDemoData()" [disabled]="demoLoading"
+          class="inline-flex items-center px-3 py-1.5 text-xs font-bold rounded-lg bg-rose-500/10 hover:bg-rose-600 border border-rose-500/30 hover:border-transparent text-rose-400 hover:text-white transition-all focus:outline-none disabled:opacity-50">
+          <svg class="w-3 h-3 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Invoices row -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <p class="text-xs font-semibold text-slate-300 mb-0.5">🧾 Invoices</p>
+        <p class="text-[11px] text-slate-500">25 invoices with full OCR data, line items, mixed statuses (approved / extracted / rejected)</p>
+      </div>
+      <div class="flex items-center space-x-2">
+        <button (click)="loadDemoDocuments()" [disabled]="demoLoading"
+          class="inline-flex items-center px-3 py-1.5 text-xs font-bold rounded-lg bg-amber-500/15 hover:bg-amber-500 border border-amber-500/40 text-amber-400 hover:text-white hover:border-transparent transition-all focus:outline-none disabled:opacity-50">
+          <svg *ngIf="demoLoading" class="animate-spin w-3 h-3 mr-1" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>
+          <svg *ngIf="!demoLoading" class="w-3 h-3 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          Add
+        </button>
+        <button (click)="resetDemoDocuments()" [disabled]="demoLoading"
+          class="inline-flex items-center px-3 py-1.5 text-xs font-bold rounded-lg bg-rose-500/10 hover:bg-rose-600 border border-rose-500/30 hover:border-transparent text-rose-400 hover:text-white transition-all focus:outline-none disabled:opacity-50">
+          <svg class="w-3 h-3 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Status line -->
+    <p *ngIf="demoStatus" class="text-xs font-medium pt-1"
+      [class]="demoStatus.startsWith('✅') ? 'text-emerald-400' : demoStatus.startsWith('❌') ? 'text-rose-400' : 'text-amber-400'">
+      {{ demoStatus }}
+    </p>
+
+  </div>
+  <!-- ══ END DEMO TOOLKIT ══ -->
+
+</div>
