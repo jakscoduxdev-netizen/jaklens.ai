@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, NgZone } from '@angular/core';
 import { BehaviorSubject, Observable, from, of } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
 import {
@@ -17,7 +17,7 @@ export class TransactionService {
 
   private get api(): any { return (window as any).electronAPI; }
 
-  constructor() {
+  constructor(private zone: NgZone) {
     this.loadAll();
   }
 
@@ -31,7 +31,9 @@ export class TransactionService {
     if (!this.api?.getTransactions) return;
     try {
       const txns: Transaction[] = await this.api.getTransactions({});
-      this.transactionsSubject.next(txns || []);
+      this.zone.run(() => {
+        this.transactionsSubject.next(txns || []);
+      });
     } catch (e) {
       console.error('[TransactionService] Failed to load transactions:', e);
     }
@@ -39,19 +41,25 @@ export class TransactionService {
 
   private async loadCategories(): Promise<void> {
     if (!this.api?.getCategories) {
-      this.categoriesSubject.next(ALL_DEFAULT_CATEGORIES);
+      this.zone.run(() => {
+        this.categoriesSubject.next(ALL_DEFAULT_CATEGORIES);
+      });
       return;
     }
     try {
       const cats: Category[] = await this.api.getCategories(null);
-      if (!cats || cats.length === 0) {
-        // Seed defaults on first run
-        await this.seedDefaultCategories();
-      } else {
-        this.categoriesSubject.next(cats);
-      }
+      this.zone.run(() => {
+        if (!cats || cats.length === 0) {
+          // Seed defaults on first run
+          this.seedDefaultCategories();
+        } else {
+          this.categoriesSubject.next(cats);
+        }
+      });
     } catch {
-      this.categoriesSubject.next(ALL_DEFAULT_CATEGORIES);
+      this.zone.run(() => {
+        this.categoriesSubject.next(ALL_DEFAULT_CATEGORIES);
+      });
     }
   }
 
@@ -59,7 +67,9 @@ export class TransactionService {
     for (const cat of ALL_DEFAULT_CATEGORIES) {
       try { await this.api.saveCategory(cat); } catch { /* non-fatal */ }
     }
-    this.categoriesSubject.next(ALL_DEFAULT_CATEGORIES);
+    this.zone.run(() => {
+      this.categoriesSubject.next(ALL_DEFAULT_CATEGORIES);
+    });
   }
 
   // ── Queries ─────────────────────────────────────────────────────────────────
@@ -78,6 +88,30 @@ export class TransactionService {
     return this.categories$.pipe(
       map(cats => type ? cats.filter(c => c.type === type) : cats)
     );
+  }
+
+  public addCategory(cat: Omit<Category, 'id'>): Observable<Category> {
+    const newCat: Category = {
+      ...cat,
+      id: 'cat_' + Math.random().toString(36).substr(2, 9)
+    };
+
+    // Update local cache
+    const current = this.categoriesSubject.value;
+    const next = [...current, newCat];
+    
+    this.zone.run(() => {
+      this.categoriesSubject.next(next);
+    });
+
+    // Persist to database
+    if (this.api?.saveCategory) {
+      this.api.saveCategory(newCat).catch((e: any) =>
+        console.error('[TransactionService] Failed to save category to SQLite:', e)
+      );
+    }
+
+    return of(newCat);
   }
 
   public getSummary(): Observable<{ totalIncome: number; totalExpense: number; net: number }> {

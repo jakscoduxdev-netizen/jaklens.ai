@@ -8,14 +8,16 @@ import { DocumentService } from '../../core/services/document.service';
 import { Document, ExtractedData, LineItem } from '../../core/models/document.model';
 import { TransactionService } from '../../core/services/transaction.service';
 import { Transaction, TransactionType } from '../../core/models/transaction.model';
-import { TransactionFormComponent } from '../transactions/transaction-form.component';
 import { StatusBadgeComponent } from '../../shared/components/status-badge/status-badge.component';
 import { FileSizePipe } from '../../shared/pipes/file-size.pipe';
+import { CurrencyService } from '../../core/services/currency.service';
+import { AiEngineService } from '../../core/services/ai-engine.service';
+import { AiEngineGateComponent } from '../../shared/components/ai-engine-gate/ai-engine-gate.component';
 
 @Component({
   selector: 'app-document-detail',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, StatusBadgeComponent, FileSizePipe, TransactionFormComponent],
+  imports: [CommonModule, RouterModule, FormsModule, StatusBadgeComponent, FileSizePipe, AiEngineGateComponent],
   templateUrl: './document-detail.component.html'
 })
 export class DocumentDetailComponent implements OnInit, OnDestroy {
@@ -54,16 +56,14 @@ export class DocumentDetailComponent implements OnInit, OnDestroy {
   public editData?: ExtractedData;
   public auditComments = '';
 
-  // Transaction form state
-  public showTransactionForm  = false;
-  public transactionType: TransactionType = 'expense';
-  public transactionPrefill?: Partial<Transaction>;
-  public transactionSavedMsg  = '';
 
   public linkedTransaction?: Transaction;
 
   private routeSub?: Subscription;
   private linkedTxnSub?: Subscription;
+
+  /** When true the AI gate modal is shown instead of triggering extraction */
+  public showAiGate = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -71,10 +71,15 @@ export class DocumentDetailComponent implements OnInit, OnDestroy {
     private docService: DocumentService,
     private txnService: TransactionService,
     private cdr: ChangeDetectorRef,
-    private sanitizer: DomSanitizer
+    private sanitizer: DomSanitizer,
+    private currencyService: CurrencyService,
+    public aiEngine: AiEngineService
   ) {}
 
   ngOnInit(): void {
+    // Pre-check AI engine so the button state is correct immediately
+    this.aiEngine.check().then(() => this.cdr.detectChanges());
+
     this.routeSub = this.route.params.subscribe(params => {
       const docId = params['id'];
       if (docId) {
@@ -129,8 +134,17 @@ export class DocumentDetailComponent implements OnInit, OnDestroy {
     return this.docService.getProcessingProgress(docId);
   }
 
-  // Trigger AI OCR parsing pipeline
+  // Guard — show install gate if engine not ready, otherwise run extraction
   runAIExtraction(): void {
+    if (!this.aiEngine.isReady()) {
+      this.showAiGate = true;
+      this.cdr.detectChanges();
+      return;
+    }
+    this.doRunAIExtraction();
+  }
+
+  private doRunAIExtraction(): void {
     if (!this.document) return;
 
     this.docService.processDocument(this.document.id).subscribe({
@@ -313,11 +327,10 @@ export class DocumentDetailComponent implements OnInit, OnDestroy {
     }
     if (!invoiceDate) invoiceDate = new Date().toISOString().split('T')[0];
 
-    this.transactionType   = type;
-    this.transactionPrefill = {
+    const prefill = {
       type,
       amount:           ed?.grandTotal    || this.document?.amount  || 0,
-      currency:         this.document?.currency || 'USD',
+      currency:         this.document?.currency || this.currencyService.selected(),
       date:             invoiceDate,
       vendor:           ed?.vendorName    || '',
       referenceNo:      ed?.invoiceNumber || '',
@@ -328,34 +341,10 @@ export class DocumentDetailComponent implements OnInit, OnDestroy {
       linkedDocumentId: this.document?.id   // link back to this invoice
     };
 
-    this.showTransactionForm = true;
-    this.transactionSavedMsg = '';
-    this.cdr.detectChanges();
-
-    setTimeout(() => {
-      document.querySelector('app-transaction-form')
-        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 60);
-  }
-
-  onTransactionSaved(txn: Transaction): void {
-    this.showTransactionForm = false;
-
-    // Lock the invoice — mark it linked to this transaction
-    if (this.document) {
-      this.docService.markAsLinked(this.document.id, txn.id);
-      // Update local reference so buttons hide immediately
-      this.document = { ...this.document, linkedTransactionId: txn.id };
-    }
-
-    this.transactionSavedMsg =
-      `✅ ${txn.type === 'expense' ? 'Expense' : 'Income'} of ${txn.amount} ${txn.currency} added and invoice locked.`;
-    this.cdr.detectChanges();
-  }
-
-  onTransactionCancelled(): void {
-    this.showTransactionForm = false;
-    this.cdr.detectChanges();
+    // Navigate to /expenses or /income, passing the prefill in router state
+    this.router.navigate([type === 'expense' ? '/expenses' : '/income'], {
+      state: { prefill }
+    });
   }
 
   // Reject invoice
