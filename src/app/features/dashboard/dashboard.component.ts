@@ -8,6 +8,8 @@ import { Document, DocStatus } from '../../core/models/document.model';
 import { DemoDataService } from '../../core/services/demo-data.service';
 import { StatusBadgeComponent } from '../../shared/components/status-badge/status-badge.component';
 import { FileSizePipe } from '../../shared/pipes/file-size.pipe';
+import { CurrencyService } from '../../core/services/currency.service';
+import { TransactionService } from '../../core/services/transaction.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -29,13 +31,28 @@ export class DashboardComponent implements OnInit {
   avgConfidence$: Observable<number>;
   recentDocs$: Observable<Document[]>;
 
+  // Parser Orchestration real stats
+  totalFileSize$: Observable<number>;        // bytes across all docs
+  extractedCount$: Observable<number>;       // docs with status extracted/approved/rejected
+  queuedCount$: Observable<number>;          // processing + queued
+
+  // Ledger summary metrics
+  totalIncome$: Observable<number>;
+  totalExpense$: Observable<number>;
+  netBalance$: Observable<number>;
+
   processingStates: { [key: string]: boolean } = {};
 
   // Demo toolkit state
   demoLoading = false;
   demoStatus  = '';
 
-  constructor(private docService: DocumentService, private demoService: DemoDataService) {
+  constructor(
+    private docService: DocumentService,
+    private demoService: DemoDataService,
+    public currencyService: CurrencyService,
+    private txnService: TransactionService
+  ) {
     this.documents$ = this.docService.getDocuments();
 
     this.totalCount$ = this.documents$.pipe(map(docs => docs.length));
@@ -81,6 +98,25 @@ export class DashboardComponent implements OnInit {
     this.recentDocs$ = this.documents$.pipe(
       map(docs => [...docs].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()).slice(0, 5))
     );
+
+    // Parser Orchestration real metrics
+    this.totalFileSize$ = this.documents$.pipe(
+      map(docs => docs.reduce((sum, d) => sum + (d.fileSize || 0), 0))
+    );
+
+    this.extractedCount$ = this.documents$.pipe(
+      map(docs => docs.filter(d => ['extracted', 'approved', 'rejected'].includes(d.status)).length)
+    );
+
+    this.queuedCount$ = this.documents$.pipe(
+      map(docs => docs.filter(d => d.status === 'processing' || d.status === 'queued').length)
+    );
+
+    // Load ledger summaries reactively
+    const summary$ = this.txnService.getSummary();
+    this.totalIncome$ = summary$.pipe(map(s => s.totalIncome));
+    this.totalExpense$ = summary$.pipe(map(s => s.totalExpense));
+    this.netBalance$ = summary$.pipe(map(s => s.net));
   }
 
   ngOnInit(): void {}

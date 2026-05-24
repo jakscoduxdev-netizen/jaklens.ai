@@ -22,6 +22,8 @@
     "@angular/forms": "^21.2.0",
     "@angular/platform-browser": "^21.2.0",
     "@angular/router": "^21.2.0",
+    "@tesseract.js-data/ara": "^1.0.0",
+    "@tesseract.js-data/eng": "^1.0.0",
     "better-sqlite3": "^12.10.0",
     "node-llama-cpp": "^3.18.1",
     "pdfjs-dist": "^5.7.284",
@@ -50,17 +52,20 @@
     "appId": "com.jaslens.app",
     "npmRebuild": false,
     "productName": "jaslens.ai",
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/node-llama-cpp/bins/**",
+      "node_modules/node-llama-cpp/build/**",
+      "node_modules/better-sqlite3/build/**",
+      "node_modules/sqlite3/build/**",
+      "**/*.node"
+    ],
     "files": [
       "dist/aether-docs/**/*",
       "main.js",
       "preload.js"
     ],
-    "extraResources": [
-      {
-        "from": "models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
-        "to": "models/qwen2.5-1.5b-instruct-q4_k_m.gguf"
-      }
-    ],
+    "extraResources": [],
     "directories": {
       "output": "dist-desktop"
     },

@@ -1,19 +1,21 @@
 import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ActivatedRoute, RouterModule, Router } from '@angular/router';
 import { Subject, combineLatest } from 'rxjs';
 import { switchMap, takeUntil } from 'rxjs/operators';
 import { TransactionService } from '../../core/services/transaction.service';
 import { Transaction, TransactionType, Category } from '../../core/models/transaction.model';
 import { TransactionFormComponent } from './transaction-form.component';
+import { CurrencyService } from '../../core/services/currency.service';
+import { DocumentService } from '../../core/services/document.service';
 
 @Component({
   selector: 'app-transaction-page',
   standalone: true,
   imports: [CommonModule, FormsModule, RouterModule, TransactionFormComponent],
   template: `
-    <div class="flex-1 overflow-y-auto p-6 space-y-5 animate-fade-in">
+    <div class="space-y-5 animate-fade-in">
 
       <!-- Page Header -->
       <div class="flex flex-wrap items-center justify-between gap-3">
@@ -67,7 +69,7 @@ import { TransactionFormComponent } from './transaction-form.component';
           </p>
           <p class="text-2xl font-bold" [class]="isExpense ? 'text-rose-400' : 'text-emerald-400'">
             {{ totalAmount | number:'1.2-2' }}
-            <span class="text-sm font-normal text-slate-400 ml-1">USD</span>
+            <span class="text-sm font-normal text-slate-400 ml-1">{{ currencyService.selected() }}</span>
           </p>
         </div>
         <!-- Count -->
@@ -82,7 +84,7 @@ import { TransactionFormComponent } from './transaction-form.component';
           <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Average Per Transaction</p>
           <p class="text-2xl font-bold text-white">
             {{ transactions.length ? (totalAmount / transactions.length | number:'1.2-2') : '0.00' }}
-            <span class="text-sm font-normal text-slate-400 ml-1">USD</span>
+            <span class="text-sm font-normal text-slate-400 ml-1">{{ currencyService.selected() }}</span>
           </p>
         </div>
       </div>
@@ -323,6 +325,7 @@ export class TransactionPageComponent implements OnInit, OnDestroy {
   isExporting = false;
 
   private destroy$ = new Subject<void>();
+  private statePrefill: any = null;
 
   get isExpense() { return this.type === 'expense'; }
   get title()     { return this.isExpense ? 'Expenses' : 'Income & Sales'; }
@@ -330,11 +333,25 @@ export class TransactionPageComponent implements OnInit, OnDestroy {
 
   constructor(
     private route: ActivatedRoute,
+    private router: Router,
     private txnService: TransactionService,
-    private cdr: ChangeDetectorRef
-  ) {}
+    private cdr: ChangeDetectorRef,
+    public currencyService: CurrencyService,
+    private docService: DocumentService
+  ) {
+    const navigation = this.router.getCurrentNavigation();
+    this.statePrefill = navigation?.extras?.state?.['prefill'];
+  }
 
   ngOnInit(): void {
+    // Fallback to window history state if statePrefill is not captured in constructor
+    if (!this.statePrefill) {
+      this.statePrefill = window.history.state?.['prefill'];
+    }
+    if (this.statePrefill && !this.statePrefill.amount && !this.statePrefill.vendor && !this.statePrefill.linkedDocumentId) {
+      this.statePrefill = null;
+    }
+
     this.route.data.pipe(
       takeUntil(this.destroy$),
       switchMap(data => {
@@ -353,6 +370,34 @@ export class TransactionPageComponent implements OnInit, OnDestroy {
       this.transactions = txns;
       this.categories   = cats;
       this.applyFilters();
+
+      if (this.statePrefill && this.statePrefill.type === this.type) {
+        this.showForm = true;
+        this.editTarget = { ...this.statePrefill };
+
+        // Clear prefill so it doesn't get re-applied on subsequent category/transaction emissions
+        this.statePrefill = null;
+        if (window.history.state && window.history.state['prefill']) {
+          try {
+            history.replaceState({ ...history.state, prefill: null }, '');
+          } catch (e) {
+            console.warn('[TransactionPage] Failed to clean history state:', e);
+          }
+        }
+
+        // Scroll to the inline form smoothly
+        setTimeout(() => {
+          const formEl = document.querySelector('app-transaction-form');
+          const mainEl = document.querySelector('main');
+          if (formEl && mainEl) {
+            const rect = formEl.getBoundingClientRect();
+            const mainRect = mainEl.getBoundingClientRect();
+            const relativeTop = rect.top - mainRect.top + mainEl.scrollTop;
+            mainEl.scrollTo({ top: relativeTop, behavior: 'smooth' });
+          }
+        }, 80);
+      }
+
       this.cdr.detectChanges();
     });
   }
@@ -395,9 +440,16 @@ export class TransactionPageComponent implements OnInit, OnDestroy {
   openAddForm(): void {
     this.editTarget = undefined;
     this.showForm   = true;
-    // Scroll to form after render
+    // Scroll to form after render without shifting parent layout/header
     setTimeout(() => {
-      document.querySelector('app-transaction-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const formEl = document.querySelector('app-transaction-form');
+      const mainEl = document.querySelector('main');
+      if (formEl && mainEl) {
+        const rect = formEl.getBoundingClientRect();
+        const mainRect = mainEl.getBoundingClientRect();
+        const relativeTop = rect.top - mainRect.top + mainEl.scrollTop;
+        mainEl.scrollTo({ top: relativeTop, behavior: 'smooth' });
+      }
     }, 50);
   }
 
@@ -405,18 +457,34 @@ export class TransactionPageComponent implements OnInit, OnDestroy {
     this.editTarget = { ...txn };
     this.showForm   = true;
     setTimeout(() => {
-      document.querySelector('app-transaction-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const formEl = document.querySelector('app-transaction-form');
+      const mainEl = document.querySelector('main');
+      if (formEl && mainEl) {
+        const rect = formEl.getBoundingClientRect();
+        const mainRect = mainEl.getBoundingClientRect();
+        const relativeTop = rect.top - mainRect.top + mainEl.scrollTop;
+        mainEl.scrollTo({ top: relativeTop, behavior: 'smooth' });
+      }
     }, 50);
   }
 
-  onFormSaved(_txn: Transaction): void {
+  onFormSaved(txn: Transaction): void {
+    const docId = txn.linkedDocumentId;
     this.showForm   = false;
     this.editTarget = undefined;
+    if (docId) {
+      this.docService.markAsLinked(docId, txn.id);
+      this.router.navigate(['/documents', docId]);
+    }
   }
 
   onFormCancelled(): void {
+    const docId = this.editTarget?.linkedDocumentId;
     this.showForm   = false;
     this.editTarget = undefined;
+    if (docId) {
+      this.router.navigate(['/documents', docId]);
+    }
   }
 
   deleteTransaction(id: string): void {

@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "portfolio",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["serve", "D:\\ProjectFreedom\\enterprise-portfolio\\src\\app", "-p", "3333", "--no-clipboard"],
+      "port": 3333
+    }
+  ]
+}

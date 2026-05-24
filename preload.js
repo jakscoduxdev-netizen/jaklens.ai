@@ -26,10 +26,20 @@ contextBridge.exposeInMainWorld('electronAPI', {
   // AI Financial Assistant
   askAssistant: (question) => ipcRenderer.invoke('ask-assistant', question),
   resetAssistant: () => ipcRenderer.invoke('reset-assistant'),
+  // Reset — wipe every table in the database
+  clearAllData: () => ipcRenderer.invoke('clear-all-data'),
   // Demo data
   deleteDemoData: () => ipcRenderer.invoke('delete-demo-data'),
   deleteDemoDocuments: () => ipcRenderer.invoke('delete-demo-documents'),
   // Excel export
   exportInvoicesExcel: (docs) => ipcRenderer.invoke('export-invoices-excel', docs),
-  exportTransactionsExcel: (txns) => ipcRenderer.invoke('export-transactions-excel', txns)
+  exportTransactionsExcel: (txns) => ipcRenderer.invoke('export-transactions-excel', txns),
+  // Native safe alerts/confirms to cure focus-loss bugs
+  alertSync: (message) => ipcRenderer.sendSync('show-alert-sync', message),
+  confirmSync: (message) => ipcRenderer.sendSync('show-confirm-sync', message),
+  refocusWindow: () => ipcRenderer.send('refocus-window'),
+  // AI Engine — on-demand install
+  modelReady:              ()   => ipcRenderer.invoke('model-ready'),
+  downloadModel:           ()   => ipcRenderer.invoke('download-model'),
+  onModelDownloadProgress: (cb) => ipcRenderer.on('model-download-progress', (_e, data) => cb(data))
 });

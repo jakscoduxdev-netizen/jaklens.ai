@@ -1,8 +1,9 @@
-import { Injectable } from '@angular/core';
+import { Injectable, NgZone } from '@angular/core';
 import { BehaviorSubject, Observable, from, of, throwError } from 'rxjs';
 import { catchError, map, switchMap } from 'rxjs/operators';
 import { Document, DocStatus, ExtractedData, LineItem, AuditLog } from '../models/document.model';
 import { VendorIntelligenceService } from './vendor-intelligence.service';
+import { CurrencyService } from './currency.service';
 
 @Injectable({
   providedIn: 'root'
@@ -69,20 +70,28 @@ export class DocumentService {
     return -1;
   }
 
-  constructor(private intelligence: VendorIntelligenceService) {
+  constructor(
+    private intelligence: VendorIntelligenceService,
+    private currencyService: CurrencyService,
+    private zone: NgZone
+  ) {
     const api = (window as any).electronAPI;
     if (api && typeof api.getDocuments === 'function') {
       api.getDocuments().then((docs: Document[]) => {
-        if (docs && docs.length > 0) {
-          // Filter out dummy/mock seed documents starting with 'doc_00' to keep it completely clean
-          const realDocs = docs.filter(d => !d.id.startsWith('doc_00'));
-          this.documentsSubject.next(realDocs);
-        } else {
-          this.initializeMockData();
-        }
+        this.zone.run(() => {
+          if (docs && docs.length > 0) {
+            // Filter out dummy/mock seed documents starting with 'doc_00' to keep it completely clean
+            const realDocs = docs.filter(d => !d.id.startsWith('doc_00'));
+            this.documentsSubject.next(realDocs);
+          } else {
+            this.initializeMockData();
+          }
+        });
       }).catch((err: any) => {
         console.error('[DocumentService] Failed to load documents from SQLite:', err);
-        this.initializeMockData();
+        this.zone.run(() => {
+          this.initializeMockData();
+        });
       });
     } else {
       this.initializeMockData();
@@ -122,7 +131,7 @@ export class DocumentService {
       fileSize,
       vendor: 'Pending Extraction',
       amount: 0,
-      currency: 'USD',
+      currency: this.currencyService.selected(),
       status: 'uploaded',
       createdAt: new Date().toISOString(),
       rawText: rawText || '',
@@ -437,6 +446,7 @@ export class DocumentService {
 
     currentDocs[idx] = doc;
     this.documentsSubject.next(currentDocs);
+    this.persistDoc(doc);
     return of(doc);
   }
 
@@ -458,6 +468,7 @@ export class DocumentService {
 
     currentDocs[idx] = doc;
     this.documentsSubject.next(currentDocs);
+    this.persistDoc(doc);
     return of(doc);
   }
 
@@ -516,6 +527,12 @@ export class DocumentService {
 
   // ── Delete Document ─────────────────────────────────────────────────────────
   public deleteDocument(id: string): Observable<boolean> {
+    // Check if the invoice is linked to a transaction
+    const doc = this.documentsSubject.value.find(d => d.id === id);
+    if (doc && doc.linkedTransactionId) {
+      return throwError(() => new Error('This invoice is linked to a transaction. Please delete or unlink the transaction first before deleting the invoice.'));
+    }
+
     // 1. Remove from in-memory state
     const currentDocs = this.documentsSubject.value.filter(d => d.id !== id);
     this.documentsSubject.next(currentDocs);

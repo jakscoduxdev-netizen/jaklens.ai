@@ -1,6 +1,8 @@
 import { Component, OnInit, AfterViewChecked, ElementRef, ViewChild, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { AiEngineService } from '../../core/services/ai-engine.service';
+import { AiEngineGateComponent } from '../../shared/components/ai-engine-gate/ai-engine-gate.component';
 
 interface ChatMessage {
   role: 'user' | 'assistant' | 'error' | 'off-topic';
@@ -22,9 +24,15 @@ const SUGGESTED_QUESTIONS = [
 @Component({
   selector: 'app-assistant',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, AiEngineGateComponent],
   template: `
-    <div class="flex flex-col animate-fade-in" style="height: calc(100vh - 112px)">
+    <!-- AI Engine not ready → show install gate -->
+    <app-ai-engine-gate
+      *ngIf="!aiEngine.isReady()"
+      style="height: calc(100vh - 112px); display:flex; flex-direction:column;"
+    ></app-ai-engine-gate>
+
+    <div *ngIf="aiEngine.isReady()" class="flex flex-col animate-fade-in" style="height: calc(100vh - 112px)">
 
       <!-- Header -->
       <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800/80 bg-slate-950/40 shrink-0">
@@ -237,9 +245,14 @@ export class AssistantComponent implements OnInit, AfterViewChecked {
 
   private get api(): any { return (window as any).electronAPI; }
 
-  constructor(private cdr: ChangeDetectorRef) {}
+  constructor(
+    private cdr: ChangeDetectorRef,
+    public aiEngine: AiEngineService
+  ) {}
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.aiEngine.check().then(() => this.cdr.detectChanges());
+  }
 
   ngAfterViewChecked(): void {
     if (this.shouldScroll) {
@@ -286,10 +299,13 @@ export class AssistantComponent implements OnInit, AfterViewChecked {
       });
     } catch (err: any) {
       const msg = err?.message || 'Something went wrong. Please try again.';
-      this.messages.push({ role: 'error', content: '⚠️ ' + msg, timestamp: new Date() });
-      // If the backend auto-reset the session (context overflow), reset turn counter too
-      if (msg.includes('reset')) {
+      // Let the service update its state so the gate UI appears automatically
+      if (msg === 'INCOMPATIBLE_CPU' || msg === 'NOT_DOWNLOADED') {
+        this.aiEngine.handleIpcError(msg);
         this.sessionTurns = 0;
+      } else {
+        this.messages.push({ role: 'error', content: '⚠️ ' + msg, timestamp: new Date() });
+        if (msg.includes('reset')) this.sessionTurns = 0;
       }
     } finally {
       this.isThinking = false;

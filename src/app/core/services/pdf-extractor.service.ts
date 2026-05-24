@@ -3,27 +3,23 @@ import * as pdfjsLib from 'pdfjs-dist';
 import { createWorker } from 'tesseract.js';
 import { ImagePreprocessorService } from './image-preprocessor.service';
 
-// Resolve the PDF.js worker path for both Electron (file://) and browser (http://) contexts.
-// angular.json copies the worker to: <outputRoot>/assets/pdf.worker.min.mjs
+// ── Resolve base asset path for both Electron (file://) and browser (http://) ─
 // In Electron with Angular hash routing, location.href looks like:
-//   file:///C:/.../browser/index.html#/documents   (or just  file:///C:/.../browser/#/)
-// We MUST strip the hash fragment FIRST — otherwise the regex treats the '/' in '#/' as
-// the directory separator and produces the broken path: ...browser/#/assets/...
-(function setPdfWorkerSrc() {
-  const workerFileName = 'pdf.worker.min.mjs';
+//   file:///C:/.../browser/index.html#/documents
+// We MUST strip the hash fragment FIRST, then strip the trailing filename.
+function resolveAssetsBase(): string {
   const isElectron = typeof window !== 'undefined' && !!(window as any).electronAPI;
-
   if (isElectron) {
-    // 1. Remove the hash fragment (everything from '#' onwards)
     const pathOnly = window.location.href.split('#')[0];
-    // 2. Strip the trailing filename (e.g. 'index.html') to get the directory
-    const base = pathOnly.replace(/[^/]*$/, '');
-    // Result: file:///C:/.../browser/assets/pdf.worker.min.mjs
-    pdfjsLib.GlobalWorkerOptions.workerSrc = `${base}assets/${workerFileName}`;
-  } else {
-    // Standard browser dev server — a root-relative path works fine
-    pdfjsLib.GlobalWorkerOptions.workerSrc = `assets/${workerFileName}`;
+    return pathOnly.replace(/[^/]*$/, '');   // e.g. file:///C:/.../browser/
   }
+  return '';   // root-relative works fine on dev server
+}
+
+// ── PDF.js worker ─────────────────────────────────────────────────────────────
+(function setPdfWorkerSrc() {
+  const base = resolveAssetsBase();
+  pdfjsLib.GlobalWorkerOptions.workerSrc = `${base}assets/pdf.worker.min.mjs`;
 })();
 
 
@@ -40,7 +36,16 @@ export class PdfExtractorService {
   }
 
   private async initOcrWorker(): Promise<any> {
-    const worker = await createWorker('ara+eng');
+    // ── All paths point to locally bundled assets — zero internet calls ────────
+    // angular.json copies these from node_modules into assets/tessdata/ at build time.
+    const base = resolveAssetsBase();
+    const tessdataDir = `${base}assets/tessdata`;
+
+    const worker = await createWorker('ara+eng', 1 /* OEM.LSTM_ONLY */, {
+      workerPath: `${tessdataDir}/worker.min.js`,
+      corePath:   `${tessdataDir}/tesseract-core-lstm.wasm.js`,
+      langPath:   tessdataDir,
+    });
     await worker.setParameters({
       tessedit_char_whitelist: '0123456789.,ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz٠١٢٣٤٥٦٧٨٩٫-%/$#@&*:;()[]{} \n\rءآأؤإئابةتثجحخدذرزسشصضطظعغفقكلمنهوىيًٌٍَُِّْ',
       load_system_dawg: '1',

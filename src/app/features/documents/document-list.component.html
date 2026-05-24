@@ -3,11 +3,12 @@
   <!-- ── Manual Invoice Form Modal ── -->
   <div
     *ngIf="showManualForm"
-    class="fixed inset-0 z-50 flex items-center justify-center p-4"
-    (click)="closeManualForm()"
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto"
   >
-    <div class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
-    <div class="relative z-10 w-full max-w-3xl animate-slide-up" (click)="$event.stopPropagation()">
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" (click)="closeManualForm()"></div>
+    <!-- Dialog panel -->
+    <div class="relative z-10 w-full max-w-3xl animate-slide-up">
       <app-manual-invoice-form (cancelled)="closeManualForm()"></app-manual-invoice-form>
     </div>
   </div>

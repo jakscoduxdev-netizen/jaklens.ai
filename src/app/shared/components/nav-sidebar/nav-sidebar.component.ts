@@ -1,6 +1,8 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { DocumentService } from '../../../core/services/document.service';
+import { TransactionService } from '../../../core/services/transaction.service';
 
 @Component({
   selector: 'app-nav-sidebar',
@@ -153,23 +155,46 @@ import { RouterModule } from '@angular/router';
 
       </nav>
 
-      <!-- Account Footer -->
-      <div class="p-4 border-t border-slate-800/80 bg-slate-900/10">
-        <div class="flex items-center space-x-3">
-          <div class="w-9 h-9 rounded-full bg-slate-800 border border-slate-700/50 flex items-center justify-center text-slate-300 font-semibold text-sm">
-            SC
-          </div>
-          <div class="flex-1 min-w-0">
-            <h4 class="text-xs font-semibold text-slate-200 truncate">Sarah Connor</h4>
-            <p class="text-[10px] text-slate-500 truncate">sarah.connor&#64;jaslens.ai</p>
-          </div>
-          <div class="w-2 h-2 rounded-full bg-emerald-500"></div>
-        </div>
-      </div>
+      <!-- Reset All Data — hidden for production -->
+      <!-- <div class="p-4 border-t border-slate-800/60"> ... </div> -->
+
     </aside>
   `
 })
 export class NavSidebarComponent {
   @Input() isOpen: boolean = false;
   @Output() closeSidebar = new EventEmitter<void>();
+
+  confirmingReset = false;
+  resetting = false;
+  resetDone = false;
+
+  constructor(
+    private docService: DocumentService,
+    private txnService: TransactionService
+  ) {}
+
+  async doReset(): Promise<void> {
+    this.confirmingReset = false;
+    this.resetting = true;
+
+    const api = (window as any).electronAPI;
+    if (api?.clearAllData) {
+      try {
+        await api.clearAllData();
+      } catch (e) {
+        console.error('[Reset] SQLite clear failed:', e);
+      }
+    }
+
+    // Clear in-memory state so the UI empties immediately
+    (this.docService as any).documentsSubject.next([]);
+    (this.txnService as any).transactionsSubject.next([]);
+
+    this.resetting = false;
+    this.resetDone = true;
+
+    // Reset badge back to normal after 3 s
+    setTimeout(() => { this.resetDone = false; }, 3000);
+  }
 }

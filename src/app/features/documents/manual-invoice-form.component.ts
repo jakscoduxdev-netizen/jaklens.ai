@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { DocumentService } from '../../core/services/document.service';
 import { ExtractedData, LineItem } from '../../core/models/document.model';
+import { CurrencyService } from '../../core/services/currency.service';
 
 @Component({
   selector: 'app-manual-invoice-form',
@@ -16,8 +17,9 @@ export class ManualInvoiceFormComponent {
 
   // Top-level document metadata
   public invoiceName  = '';
-  public currency     = 'USD';
-  public currencies   = ['USD', 'EUR', 'GBP', 'SAR', 'AED', 'EGP', 'QAR', 'KWD', 'BHD', 'OMR'];
+  public get currency(): string { return this.currencyService.selected(); }
+  public set currency(v: string) { this.currencyService.setCurrency(v); }
+  public get currencies() { return this.currencyService.currencies; }
 
   // Extracted invoice fields
   public formData: ExtractedData = {
@@ -47,7 +49,8 @@ export class ManualInvoiceFormComponent {
   constructor(
     private docService: DocumentService,
     private router: Router,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private currencyService: CurrencyService
   ) {}
 
   // ── Line item helpers ────────────────────────────────────────────────────────

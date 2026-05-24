@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <!-- Background gradient -->
+    <linearGradient id="bgGrd" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%"   stop-color="#020617"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <!-- Indigo glow behind logo -->
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#6366f1" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Logo icon gradient -->
+    <linearGradient id="iconGrd" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <!-- Pill gradient -->
+    <linearGradient id="pillGrd" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"   stop-color="#6366f1" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ── Background ─────────────────────────────────────────────── -->
+  <rect width="1200" height="630" fill="url(#bgGrd)"/>
+
+  <!-- Subtle grid lines -->
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(99,102,241,0.05)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+
+  <!-- Glow circle -->
+  <ellipse cx="600" cy="315" rx="420" ry="300" fill="url(#glow)"/>
+
+  <!-- ── Left: Logo + wordmark + tagline ──────────────────────────── -->
+
+  <!-- Logo icon (indigo rounded square) -->
+  <rect x="80" y="220" width="80" height="80" rx="18" fill="url(#iconGrd)"/>
+  <!-- Magnifying glass inside icon -->
+  <circle cx="116" cy="256" r="21" fill="none" stroke="white" stroke-width="8"/>
+  <line x1="130" y1="270" x2="148" y2="290" stroke="white" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Wordmark -->
+  <text x="180" y="278"
+        font-family="'Inter','Arial Black',Arial,sans-serif"
+        font-weight="800" font-size="52" fill="white"
+        dominant-baseline="middle" letter-spacing="-1">jaslens</text>
+  <text x="435" y="278"
+        font-family="'Inter','Arial Black',Arial,sans-serif"
+        font-weight="800" font-size="52" fill="url(#iconGrd)"
+        dominant-baseline="middle" letter-spacing="-1">.ai</text>
+
+  <!-- Divider line -->
+  <line x1="80" y1="330" x2="560" y2="330" stroke="rgba(99,102,241,0.3)" stroke-width="1"/>
+
+  <!-- Main headline -->
+  <text x="80" y="380"
+        font-family="'Inter',Arial,sans-serif"
+        font-weight="900" font-size="44" fill="white"
+        letter-spacing="-1">AI Invoice &amp; Finance Tracker</text>
+  <text x="80" y="430"
+        font-family="'Inter',Arial,sans-serif"
+        font-weight="900" font-size="44" fill="#a5b4fc"
+        letter-spacing="-1">100% Offline. No Cloud.</text>
+
+  <!-- Sub-tagline -->
+  <text x="80" y="490"
+        font-family="'Inter',Arial,sans-serif"
+        font-weight="400" font-size="22" fill="#64748b">
+    Free Windows desktop app · No account · No subscriptions
+  </text>
+
+  <!-- CTA pill -->
+  <rect x="80" y="530" width="220" height="46" rx="23" fill="url(#pillGrd)" stroke="rgba(99,102,241,0.4)" stroke-width="1"/>
+  <text x="190" y="558"
+        font-family="'Inter',Arial,sans-serif"
+        font-weight="600" font-size="17" fill="#a5b4fc"
+        text-anchor="middle">Download Free →</text>
+
+  <!-- Domain -->
+  <text x="80" y="608"
+        font-family="'Inter',Arial,sans-serif"
+        font-weight="500" font-size="16" fill="#334155">jaslens.com</text>
+
+  <!-- ── Right: Feature cards ──────────────────────────────────── -->
+
+  <!-- Card 1: AI Invoice OCR -->
+  <rect x="640" y="72" width="248" height="145" rx="14"
+        fill="rgba(15,23,42,0.85)" stroke="rgba(99,102,241,0.2)" stroke-width="1"/>
+  <!-- Icon dot -->
+  <circle cx="668" cy="104" r="12" fill="rgba(99,102,241,0.15)"/>
+  <circle cx="668" cy="104" r="5"  fill="#6366f1"/>
+  <text x="690" y="109"
+        font-family="'Inter',Arial,sans-serif"
+        font-weight="700" font-size="15" fill="white">AI Invoice OCR</text>
+  <text x="656" y="132"
+        font-family="'Inter',Arial,sans-serif"
+        font-weight="400" font-size="13" fill="#64748b">Reads PDFs &amp; images locally</text>
+  <text x="656" y="151"
+        font-family="'Inter',Arial,sans-serif"
+        font-weight="400" font-size="13" fill="#64748b">with Qwen2.5 on your device.</text>
+  <!-- Tag -->
+  <rect x="656" y="170" width="115" height="24" rx="6"
+        fill="rgba(99,102,241,0.1)" stroke="rgba(99,102,241,0.2)" stroke-width="1"/>
+  <text x="713" y="186"
+        font-family="'Inter',Arial,sans-serif"
+        font-weight="600" font-size="11" fill="#a5b4fc"
+        text-anchor="middle">llama.cpp · Qwen2.5</text>
+
+  <!-- Card 2: Expense Tracker -->
+  <rect x="904" y="72" width="248" height="145" rx="14"
+        fill="rgba(15,23,42,0.85)" stroke="rgba(16,185,129,0.2)" stroke-width="1"/>
+  <circle cx="932" cy="104" r="12" fill="rgba(16,185,129,0.12)"/>
+  <circle cx="932" cy="104" r="5"  fill="#10b981"/>
+  <text x="954" y="109"
+        font-family="'Inter',Arial,sans-serif"
+        font-weight="700" font-size="15" fill="white">Expense Tracker</text>
+  <text x="920" y="132"
+        font-family="'Inter',Arial,sans-serif"
+        font-weight="400" font-size="13" fill="#64748b">Separate income &amp; expense</text>
+  <text x="920" y="151"
+        font-family="'Inter',Arial,sans-serif"
+        font-weight="400" font-size="13" fill="#64748b">ledgers, multi-currency.</text>
+  <rect x="920" y="170" width="105" height="24" rx="6"
+        fill="rgba(16,185,129,0.1)" stroke="rgba(16,185,129,0.2)" stroke-width="1"/>
+  <text x="972" y="186"
+        font-family="'Inter',Arial,sans-serif"
+        font-weight="600" font-size="11" fill="#6ee7b7"
+        text-anchor="middle">SQLite · local</text>
+
+  <!-- Card 3: AI Assistant -->
+  <rect x="640" y="240" width="248" height="145" rx="14"
+        fill="rgba(15,23,42,0.85)" stroke="rgba(139,92,246,0.2)" stroke-width="1"/>
+  <circle cx="668" cy="272" r="12" fill="rgba(139,92,246,0.12)"/>
+  <circle cx="668" cy="272" r="5"  fill="#8b5cf6"/>
+  <text x="690" y="277"
+        font-family="'Inter',Arial,sans-serif"
+        font-weight="700" font-size="15" fill="white">AI Assistant</text>
+  <text x="656" y="300"
+        font-family="'Inter',Arial,sans-serif"
+        font-weight="400" font-size="13" fill="#64748b">Ask your finances anything.</text>
+  <text x="656" y="319"
+        font-family="'Inter',Arial,sans-serif"
+        font-weight="400" font-size="13" fill="#64748b">Runs on-device, never online.</text>
+  <rect x="656" y="338" width="128" height="24" rx="6"
+        fill="rgba(139,92,246,0.1)" stroke="rgba(139,92,246,0.2)" stroke-width="1"/>
+  <text x="720" y="354"
+        font-family="'Inter',Arial,sans-serif"
+        font-weight="600" font-size="11" fill="#c4b5fd"
+        text-anchor="middle">Conversation memory</text>
+
+  <!-- Card 4: No Cloud -->
+  <rect x="904" y="240" width="248" height="145" rx="14"
+        fill="rgba(15,23,42,0.85)" stroke="rgba(244,63,94,0.2)" stroke-width="1"/>
+  <circle cx="932" cy="272" r="12" fill="rgba(244,63,94,0.1)"/>
+  <circle cx="932" cy="272" r="5"  fill="#f43f5e"/>
+  <text x="954" y="277"
+        font-family="'Inter',Arial,sans-serif"
+        font-weight="700" font-size="15" fill="white">Zero Cloud</text>
+  <text x="920" y="300"
+        font-family="'Inter',Arial,sans-serif"
+        font-weight="400" font-size="13" fill="#64748b">Your data stays on your</text>
+  <text x="920" y="319"
+        font-family="'Inter',Arial,sans-serif"
+        font-weight="400" font-size="13" fill="#64748b">machine. Always.</text>
+  <rect x="920" y="338" width="115" height="24" rx="6"
+        fill="rgba(244,63,94,0.08)" stroke="rgba(244,63,94,0.2)" stroke-width="1"/>
+  <text x="977" y="354"
+        font-family="'Inter',Arial,sans-serif"
+        font-weight="600" font-size="11" fill="#fda4af"
+        text-anchor="middle">No account needed</text>
+
+  <!-- Card 5: Excel Export -->
+  <rect x="640" y="408" width="248" height="145" rx="14"
+        fill="rgba(15,23,42,0.85)" stroke="rgba(6,182,212,0.2)" stroke-width="1"/>
+  <circle cx="668" cy="440" r="12" fill="rgba(6,182,212,0.1)"/>
+  <circle cx="668" cy="440" r="5"  fill="#06b6d4"/>
+  <text x="690" y="445"
+        font-family="'Inter',Arial,sans-serif"
+        font-weight="700" font-size="15" fill="white">Excel Export</text>
+  <text x="656" y="468"
+        font-family="'Inter',Arial,sans-serif"
+        font-weight="400" font-size="13" fill="#64748b">Export invoices &amp; transactions</text>
+  <text x="656" y="487"
+        font-family="'Inter',Arial,sans-serif"
+        font-weight="400" font-size="13" fill="#64748b">to formatted workbooks.</text>
+  <rect x="656" y="506" width="100" height="24" rx="6"
+        fill="rgba(6,182,212,0.1)" stroke="rgba(6,182,212,0.2)" stroke-width="1"/>
+  <text x="706" y="522"
+        font-family="'Inter',Arial,sans-serif"
+        font-weight="600" font-size="11" fill="#67e8f9"
+        text-anchor="middle">SheetJS · xlsx</text>
+
+  <!-- Card 6: Windows -->
+  <rect x="904" y="408" width="248" height="145" rx="14"
+        fill="rgba(15,23,42,0.85)" stroke="rgba(245,158,11,0.2)" stroke-width="1"/>
+  <circle cx="932" cy="440" r="12" fill="rgba(245,158,11,0.1)"/>
+  <circle cx="932" cy="440" r="5"  fill="#f59e0b"/>
+  <text x="954" y="445"
+        font-family="'Inter',Arial,sans-serif"
+        font-weight="700" font-size="15" fill="white">Windows App</text>
+  <text x="920" y="468"
+        font-family="'Inter',Arial,sans-serif"
+        font-weight="400" font-size="13" fill="#64748b">Angular 21 + Electron 42.</text>
+  <text x="920" y="487"
+        font-family="'Inter',Arial,sans-serif"
+        font-weight="400" font-size="13" fill="#64748b">Works on Win 10 &amp; 11.</text>
+  <rect x="920" y="506" width="100" height="24" rx="6"
+        fill="rgba(245,158,11,0.1)" stroke="rgba(245,158,11,0.2)" stroke-width="1"/>
+  <text x="970" y="522"
+        font-family="'Inter',Arial,sans-serif"
+        font-weight="600" font-size="11" fill="#fde68a"
+        text-anchor="middle">Free download</text>
+
+</svg>
