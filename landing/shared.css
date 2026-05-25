@@ -62,7 +62,7 @@ img { display: block; max-width: 100%; }
 }
 
 /* ── Navigation ──────────────────────────────────── */
-nav {
+nav[aria-label="Main navigation"] {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   padding: 0 24px;
   background: rgba(2,6,23,0.88);
