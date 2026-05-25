@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>jaklens.ai Features — AI Invoice OCR, Expense Tracker & Offline Finance Assistant</title>
+  <meta name="description" content="Explore jaklens.ai features: AI invoice OCR powered by Qwen2.5, offline expense & income tracking, on-device financial assistant, PDF scanning, and Excel export — all free, all offline." />
+  <meta name="keywords" content="AI invoice OCR desktop app, offline expense tracker windows, AI financial assistant local, invoice scanning software free, PDF invoice reader AI, Qwen2.5 invoice, no cloud accounting app, expense tracker no subscription" />
+  <meta name="author" content="jaklens.ai" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://jaklens.com/features.html" />
+
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content="https://jaklens.com/features.html" />
+  <meta property="og:site_name"   content="jaklens.ai" />
+  <meta property="og:title"       content="jaklens.ai Features — AI Invoice OCR & Offline Finance Tracker" />
+  <meta property="og:description" content="Discover how jaklens.ai reads invoices with AI, tracks expenses and income, and answers financial questions — 100% offline and free." />
+  <meta property="og:image"       content="https://jaklens.com/og-image.png" />
+  <meta property="og:image:width"  content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="jaklens.ai Features — AI Invoice OCR & Offline Finance Tracker" />
+  <meta name="twitter:description" content="AI reads your invoices, tracks your money, answers financial questions. Runs on your Windows PC, no cloud, no cost." />
+  <meta name="twitter:image"       content="https://jaklens.com/og-image.png" />
+
+  <meta name="theme-color" content="#6366f1" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home",     "item": "https://jaklens.com" },
+          { "@type": "ListItem", "position": 2, "name": "Features", "item": "https://jaklens.com/features.html" }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "jaklens.ai",
+        "url": "https://jaklens.com",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Windows 10, Windows 11",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "AI invoice OCR with drag-and-drop PDF and image support",
+          "Offline expense tracking with categories and tags",
+          "Offline income tracking",
+          "On-device AI financial assistant (Qwen2.5 1.5B via llama.cpp)",
+          "Excel and CSV export",
+          "Arabic and English UI support",
+          "SQLite local database — zero cloud",
+          "Dark and light theme"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does jaklens.ai AI invoice OCR work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You drag and drop a PDF or image invoice onto jaklens.ai. The app uses pdfjs-dist to extract text from PDFs, or processes images directly. Then a locally-running Qwen2.5 1.5B model reads the extracted content and identifies key fields: vendor name, invoice number, date, line items, totals, and currency. Everything happens on your CPU — no internet, no cloud AI."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What expense categories does jaklens.ai support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "jaklens.ai supports fully customizable expense and income categories. You can create, rename, and color-code categories to match your business needs — from Office Supplies and Software to Travel, Meals, and Client Revenue."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can the AI assistant answer questions about my finances?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The on-device AI assistant (powered by Qwen2.5 running via llama.cpp) can answer natural-language questions like 'What was my highest expense last month?', 'Show me all invoices from Vendor X', or 'Summarize my income for Q1'. It reads from your local SQLite database and responds in seconds — no internet required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does jaklens.ai support Arabic language?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. jaklens.ai has full Arabic UI support with right-to-left layout. The Qwen2.5 model also handles Arabic invoice text for OCR extraction."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="/shared.css" />
+  <style>
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px; margin-top: 56px;
+    }
+    .feat-card {
+      background: var(--bg1); border: 1px solid var(--border);
+      border-radius: var(--r); padding: 28px 28px 32px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .feat-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+    .feat-card-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px;
+    }
+    .feat-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+    .feat-card p  { font-size: 14px; color: var(--text2); line-height: 1.7; }
+    .feat-tag {
+      display: inline-block; margin-top: 14px;
+      padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700;
+      background: rgba(99,102,241,0.1); color: #a5b4fc;
+      border: 1px solid rgba(99,102,241,0.2);
+    }
+    .feat-highlight {
+      border-color: rgba(99,102,241,0.3);
+      background: linear-gradient(160deg, rgba(99,102,241,0.05) 0%, var(--bg1) 60%);
+    }
+
+    /* Detail sections */
+    .detail-split {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center;
+    }
+    .detail-split.reverse { direction: rtl; }
+    .detail-split.reverse > * { direction: ltr; }
+    .detail-visual {
+      background: var(--bg1); border: 1px solid var(--border);
+      border-radius: 16px; padding: 32px; min-height: 260px;
+      display: flex; flex-direction: column; justify-content: center; gap: 12px;
+    }
+    .mock-line {
+      height: 10px; border-radius: 6px; background: var(--bg2);
+    }
+    .mock-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 16px; background: var(--bg2); border-radius: 8px;
+    }
+    .mock-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    @media (max-width: 800px) {
+      .detail-split { grid-template-columns: 1fr; direction: ltr !important; }
+    }
+
+    /* FAQ */
+    .faq-list { margin-top: 48px; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-q {
+      width: 100%; background: none; border: none; color: var(--text);
+      font-size: 16px; font-weight: 600; padding: 22px 0;
+      display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer; text-align: left; gap: 16px;
+    }
+    .faq-q svg { flex-shrink: 0; transition: transform 0.25s; color: var(--text3); }
+    .faq-item.open .faq-q svg { transform: rotate(180deg); }
+    .faq-a { display: none; padding: 0 0 22px; color: var(--text2); font-size: 15px; line-height: 1.7; }
+    .faq-item.open .faq-a { display: block; }
+  </style>
+</head>
+<body>
+
+<nav aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <img src="/favicon.svg" width="32" height="32" alt="jaklens.ai logo" style="display:block;flex-shrink:0;border-radius:6px;">
+      <span class="grad-text-indigo">jaklens.ai</span>
+    </a>
+    <div class="nav-links">
+      <a href="/features.html" style="color:var(--text)">Features</a>
+      <a href="/how-it-works.html">How It Works</a>
+      <a href="/vs-quickbooks.html">vs QuickBooks</a>
+      <a href="/blog/">Blog</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="https://jack-codes.com/#contact" rel="noopener">Contact</a>
+    </div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      <svg class="icon-sun" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="icon-moon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <a href="https://github.com/jakscoduxdev-netizen/jaslens.download/releases/download/v1.0.0/jaslens.ai.Setup.0.0.0.exe" target="_blank" rel="noopener" class="btn-nav">Download Free</a>
+  </div>
+</nav>
+
+<main id="main-content" style="padding-top:64px">
+
+<nav aria-label="Breadcrumb" style="padding:16px 0 0">
+  <div class="container">
+    <ol class="breadcrumb">
+      <li><a href="/">Home</a></li>
+      <li aria-current="page">Features</li>
+    </ol>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="page-hero grid-bg" style="padding:72px 0 80px">
+  <div class="container" style="text-align:center">
+    <div class="section-label indigo" style="margin:0 auto 20px">Features</div>
+    <h1 style="font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-1.5px;line-height:1.15;max-width:800px;margin:0 auto 20px">
+      AI Invoice OCR.<br>Offline. <span class="grad-text-indigo">Free Forever.</span>
+    </h1>
+    <p style="font-size:1.1rem;color:var(--text2);max-width:580px;margin:0 auto 36px;line-height:1.65">
+      jaklens.ai packs a full local AI stack into a Windows desktop app — invoice scanning, expense tracking, income management, and an on-device financial assistant. All at zero cost.
+    </p>
+    <a href="https://github.com/jakscoduxdev-netizen/jaslens.download/releases/download/v1.0.0/jaslens.ai.Setup.0.0.0.exe"
+       target="_blank" rel="noopener"
+       class="btn btn-primary">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download — Windows 10 / 11 · Free
+    </a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FEATURES GRID -->
+<section class="section">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:0">
+      <div class="section-label indigo" style="margin:0 auto 16px">Core Features</div>
+      <h2 style="font-size:clamp(1.5rem,3.5vw,2.4rem);font-weight:900;letter-spacing:-1px">Everything you need, nothing you don't</h2>
+      <p style="color:var(--text2);margin-top:12px;font-size:15px;max-width:520px;margin-left:auto;margin-right:auto">Built for freelancers, consultants, and small businesses who want powerful bookkeeping without the SaaS bill.</p>
+    </div>
+
+    <div class="features-grid">
+
+      <div class="feat-card feat-highlight">
+        <div class="feat-card-icon" style="background:rgba(99,102,241,0.12)">
+          <svg width="24" height="24" fill="none" stroke="#6366f1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <path d="M8 13h2.5a1.5 1.5 0 0 1 0 3H8v-3zm0 3v2"/>
+          </svg>
+        </div>
+        <h3>AI Invoice OCR</h3>
+        <p>Drag and drop any invoice PDF or image. Qwen2.5 1.5B running locally extracts vendor, date, invoice number, line items, and totals automatically. No manual typing.</p>
+        <span class="feat-tag">Powered by Qwen2.5 + llama.cpp</span>
+      </div>
+
+      <div class="feat-card feat-highlight">
+        <div class="feat-card-icon" style="background:rgba(139,92,246,0.12)">
+          <svg width="24" height="24" fill="none" stroke="#8b5cf6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </div>
+        <h3>AI Financial Assistant</h3>
+        <p>Ask your finances anything in plain language. "What's my total spend on Software this quarter?" or "List my top 5 vendors by cost." Answered instantly from your local data.</p>
+        <span class="feat-tag">On-device · No API key · No cloud</span>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-card-icon" style="background:rgba(16,185,129,0.1)">
+          <svg width="24" height="24" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+            <polyline points="17 6 23 6 23 12"/>
+          </svg>
+        </div>
+        <h3>Expense Tracking</h3>
+        <p>Record expenses with custom categories, tags, notes, and attachments. Filter by date range, category, vendor, or amount. Full search and summary views.</p>
+        <span class="feat-tag">Custom categories · Tags · Filters</span>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-card-icon" style="background:rgba(6,182,212,0.1)">
+          <svg width="24" height="24" fill="none" stroke="#06b6d4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <line x1="12" y1="1" x2="12" y2="23"/>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+        </div>
+        <h3>Income Tracking</h3>
+        <p>Log all income sources with categories, client names, and payment dates. Get a clear picture of your revenue alongside your expenses — no spreadsheet juggling.</p>
+        <span class="feat-tag">Revenue tracking · Client tagging</span>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-card-icon" style="background:rgba(16,185,129,0.1)">
+          <svg width="24" height="24" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </div>
+        <h3>100% Offline &amp; Private</h3>
+        <p>Every invoice, expense, and AI interaction stays on your machine. SQLite database stored locally — no sync, no backup to cloud, no analytics, no telemetry. GDPR-compliant by design.</p>
+        <span class="feat-tag">Zero data transmission · SQLite local DB</span>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-card-icon" style="background:rgba(245,158,11,0.1)">
+          <svg width="24" height="24" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <path d="M16 13H8M16 17H8M10 9H8"/>
+          </svg>
+        </div>
+        <h3>Excel &amp; CSV Export</h3>
+        <p>Export any view — all expenses, filtered results, invoice history — to Excel-compatible XLSX or CSV with one click. Share with your accountant or import into other tools.</p>
+        <span class="feat-tag">XLSX · CSV · One-click export</span>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-card-icon" style="background:rgba(99,102,241,0.1)">
+          <svg width="24" height="24" fill="none" stroke="#6366f1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 8v4l3 3"/>
+          </svg>
+        </div>
+        <h3>PDF Invoice History</h3>
+        <p>Every scanned invoice is stored with its original PDF or image. View, search, and filter your invoice archive by vendor, date, amount, or status — all from your local database.</p>
+        <span class="feat-tag">Full archive · Instant search</span>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-card-icon" style="background:rgba(244,63,94,0.1)">
+          <svg width="24" height="24" fill="none" stroke="#f43f5e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+        </div>
+        <h3>Arabic &amp; English UI</h3>
+        <p>Full Arabic right-to-left interface alongside English. The Qwen2.5 model handles Arabic invoice text for OCR extraction, making jaklens.ai suitable for Arabic-speaking businesses and freelancers.</p>
+        <span class="feat-tag">RTL support · Bilingual OCR</span>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-card-icon" style="background:rgba(139,92,246,0.1)">
+          <svg width="24" height="24" fill="none" stroke="#8b5cf6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+          </svg>
+        </div>
+        <h3>Dark &amp; Light Theme</h3>
+        <p>Full dark and light mode with smooth transitions. Your theme preference is saved automatically and remembered across sessions.</p>
+        <span class="feat-tag">System-aware · Saved preference</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- OCR DETAIL -->
+<section class="section">
+  <div class="container">
+    <div class="detail-split">
+      <div>
+        <div class="section-label indigo" style="margin-bottom:20px">AI Invoice OCR</div>
+        <h2 style="font-size:clamp(1.4rem,3vw,2.2rem);font-weight:900;letter-spacing:-0.8px;margin-bottom:16px">Drop it. AI reads it.<br>No manual entry ever.</h2>
+        <p style="color:var(--text2);line-height:1.7;margin-bottom:20px;font-size:15px">
+          Invoice OCR in jaklens.ai uses a three-step pipeline. First, pdfjs-dist extracts raw text from PDF invoices (or Tesseract processes image invoices). Then Qwen2.5 1.5B — running entirely on your CPU via llama.cpp — parses the text and identifies structured fields. Finally, the data is written to your local SQLite database.
+        </p>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:12px">
+          <li style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--text2)">
+            <svg width="18" height="18" fill="none" stroke="#10b981" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0;margin-top:1px"><polyline points="20 6 9 17 4 12"/></svg>
+            Extracts vendor name, invoice number, date, line items, subtotals, tax, and grand total
+          </li>
+          <li style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--text2)">
+            <svg width="18" height="18" fill="none" stroke="#10b981" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0;margin-top:1px"><polyline points="20 6 9 17 4 12"/></svg>
+            Works on scanned PDFs, photographed receipts, and digital invoice PDFs
+          </li>
+          <li style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--text2)">
+            <svg width="18" height="18" fill="none" stroke="#10b981" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0;margin-top:1px"><polyline points="20 6 9 17 4 12"/></svg>
+            Supports English and Arabic invoice text
+          </li>
+          <li style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--text2)">
+            <svg width="18" height="18" fill="none" stroke="#10b981" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0;margin-top:1px"><polyline points="20 6 9 17 4 12"/></svg>
+            All AI inference runs on your hardware — CPU required, GPU accelerated if available
+          </li>
+        </ul>
+      </div>
+      <div class="detail-visual">
+        <div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px">Invoice OCR Pipeline</div>
+        <div class="mock-row">
+          <div class="mock-dot" style="background:#6366f1"></div>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--text)">Step 1 — PDF Extract</div>
+            <div style="font-size:11px;color:var(--text3)">pdfjs-dist reads raw text from invoice</div>
+          </div>
+        </div>
+        <div style="width:2px;height:16px;background:var(--border2);margin-left:19px"></div>
+        <div class="mock-row">
+          <div class="mock-dot" style="background:#8b5cf6"></div>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--text)">Step 2 — Qwen2.5 Parse</div>
+            <div style="font-size:11px;color:var(--text3)">Local AI extracts structured fields</div>
+          </div>
+        </div>
+        <div style="width:2px;height:16px;background:var(--border2);margin-left:19px"></div>
+        <div class="mock-row">
+          <div class="mock-dot" style="background:#10b981"></div>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--text)">Step 3 — SQLite Save</div>
+            <div style="font-size:11px;color:var(--text3)">Data written to your local database</div>
+          </div>
+        </div>
+        <div style="margin-top:16px;padding:14px;background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2);border-radius:8px">
+          <div style="font-size:11px;color:#a5b4fc;font-weight:600">🔒 Zero network calls at any step</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FAQ -->
+<section class="section-sm">
+  <div class="container" style="max-width:760px">
+    <div style="text-align:center">
+      <div class="section-label amber" style="margin:0 auto 16px">FAQ</div>
+      <h2 style="font-size:clamp(1.4rem,3vw,2rem);font-weight:900;letter-spacing:-0.8px">Feature questions answered</h2>
+    </div>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          How does the AI invoice OCR work?
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">You drag and drop a PDF or image invoice. pdfjs-dist extracts raw text from PDFs. Then Qwen2.5 1.5B (running locally via llama.cpp) reads the text and identifies vendor name, invoice number, date, line items, and totals. Everything runs on your CPU — no internet, no cloud AI API.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          What expense categories does jaklens.ai support?
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">Fully customizable categories. Create, rename, and color-code categories to match your business needs — from Office Supplies and Software Subscriptions to Travel, Meals, and Client Revenue.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Can the AI assistant answer questions about my finances?
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">Yes. The on-device AI (Qwen2.5 via llama.cpp) answers natural-language queries like "What was my highest expense last month?", "List all invoices from Vendor X", or "Summarize my income for Q1" — all from your local SQLite database.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Does jaklens.ai support Arabic language?
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">Yes. Full Arabic RTL UI is included. Qwen2.5 also handles Arabic invoice text for OCR extraction, making it suitable for Middle Eastern freelancers and businesses.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Can I use jaklens.ai without the AI features?
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">Yes. Manual invoice entry, expense tracking, income tracking, and Excel export work fully without an AVX2 CPU or sufficient RAM for AI. Only the AI OCR and AI assistant require the minimum hardware specs.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<section class="section-sm">
+  <div class="container" style="text-align:center">
+    <h2 style="font-size:clamp(1.5rem,3.5vw,2.4rem);font-weight:900;letter-spacing:-1px;margin-bottom:16px">
+      Ready to scan your first invoice?<br><span class="grad-text-indigo">Download free in 30 seconds.</span>
+    </h2>
+    <p style="color:var(--text2);font-size:15px;margin-bottom:36px">Windows 10 / 11 · No account · No cloud · Free</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+      <a href="https://github.com/jakscoduxdev-netizen/jaslens.download/releases/download/v1.0.0/jaslens.ai.Setup.0.0.0.exe"
+         target="_blank" rel="noopener" class="btn btn-primary">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download jaklens.ai — Free
+      </a>
+      <a href="/vs-quickbooks.html" class="btn btn-secondary">Compare vs QuickBooks</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer style="border-top:1px solid var(--border);padding:40px 0">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="/" class="nav-logo" style="margin-bottom:8px">
+          <img src="/favicon.svg" width="28" height="28" alt="jaklens.ai" style="border-radius:6px">
+          <span class="grad-text-indigo" style="font-size:16px">jaklens.ai</span>
+        </a>
+        <p style="font-size:13px;color:var(--text3);max-width:240px;line-height:1.6">Free offline AI invoice management for Windows.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/features.html">Features</a>
+        <a href="/how-it-works.html">How It Works</a>
+        <a href="/vs-quickbooks.html">vs QuickBooks</a>
+        <a href="/download.html">Download</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/blog/">Blog</a>
+        <a href="https://jack-codes.com/#contact" rel="noopener">Contact</a>
+        <a href="https://jack-codes.com/" target="_blank" rel="noopener">Developer</a>
+      </div>
+      <div class="footer-copy">© 2025 jaklens.ai · Built with Electron &amp; llama.cpp</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const tt = document.getElementById('themeToggle');
+  const html = document.documentElement;
+  if (localStorage.getItem('jaklensTh') === 'light') html.setAttribute('data-theme','light');
+  function syncIcons() {
+    const light = html.getAttribute('data-theme') === 'light';
+    document.querySelectorAll('.icon-sun').forEach(e => e.style.display = light ? 'none' : 'block');
+    document.querySelectorAll('.icon-moon').forEach(e => e.style.display = light ? 'block' : 'none');
+  }
+  syncIcons();
+  tt.addEventListener('click', () => {
+    const light = html.getAttribute('data-theme') === 'light';
+    light ? html.removeAttribute('data-theme') : html.setAttribute('data-theme','light');
+    localStorage.setItem('jaklensTh', light ? 'dark' : 'light');
+    syncIcons();
+  });
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+  });
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.feat-card').forEach(el => {
+    el.style.opacity='0'; el.style.transform='translateY(20px)'; el.style.transition='opacity 0.45s ease, transform 0.45s ease';
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>

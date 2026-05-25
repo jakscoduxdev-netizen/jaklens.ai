@@ -5,31 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- ══ Primary SEO ══════════════════════════════════════════════ -->
-  <title>jaslens.ai — Offline AI Invoice Management & Finance Tracker for Windows</title>
-  <meta name="description" content="jaslens.ai is a free Windows desktop app that reads invoices with AI, tracks expenses and income, and answers financial questions — 100% offline. No cloud, no subscriptions, no data leaves your machine." />
-  <meta name="keywords" content="offline invoice management, AI invoice OCR, expense tracker windows, income tracker, local AI finance, desktop accounting software, no cloud accounting, private finance app, small business invoices, freelancer finance, llama.cpp finance, jaslens" />
-  <meta name="author" content="jaslens.ai" />
-  <meta name="application-name" content="jaslens.ai" />
+  <title>jaklens.ai — Offline AI Invoice Management & Finance Tracker for Windows</title>
+  <meta name="description" content="jaklens.ai is a free Windows desktop app that reads invoices with AI, tracks expenses and income, and answers financial questions — 100% offline. No cloud, no subscriptions, no data leaves your machine." />
+  <meta name="keywords" content="offline invoice management, AI invoice OCR, expense tracker windows, income tracker, local AI finance, desktop accounting software, no cloud accounting, private finance app, small business invoices, freelancer finance, llama.cpp finance, jaklens" />
+  <meta name="author" content="jaklens.ai" />
+  <meta name="application-name" content="jaklens.ai" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-  <link rel="canonical" href="https://jaslens.com" />
+  <link rel="canonical" href="https://jaklens.com" />
 
   <!-- ══ Open Graph (Facebook / LinkedIn / WhatsApp) ═════════════ -->
   <meta property="og:type"        content="website" />
-  <meta property="og:url"         content="https://jaslens.com" />
-  <meta property="og:site_name"   content="jaslens.ai" />
+  <meta property="og:url"         content="https://jaklens.com" />
+  <meta property="og:site_name"   content="jaklens.ai" />
   <meta property="og:locale"      content="en_US" />
-  <meta property="og:title"       content="jaslens.ai — Offline AI Invoice & Finance Tracker" />
+  <meta property="og:title"       content="jaklens.ai — Offline AI Invoice & Finance Tracker" />
   <meta property="og:description" content="Free Windows desktop app: AI invoice OCR, expense & income tracking, and an on-device financial assistant. No cloud. No subscriptions. Your data never leaves your machine." />
-  <meta property="og:image"       content="https://jaslens.com/og-image.png" />
+  <meta property="og:image"       content="https://jaklens.com/og-image.png" />
   <meta property="og:image:width"  content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt"    content="jaslens.ai app screenshot — AI invoice management desktop app" />
+  <meta property="og:image:alt"    content="jaklens.ai app screenshot — AI invoice management desktop app" />
 
   <!-- ══ Twitter / X Card ════════════════════════════════════════ -->
   <meta name="twitter:card"        content="summary_large_image" />
-  <meta name="twitter:title"       content="jaslens.ai — Offline AI Invoice & Finance Tracker" />
+  <meta name="twitter:title"       content="jaklens.ai — Offline AI Invoice & Finance Tracker" />
   <meta name="twitter:description" content="Free Windows app: AI reads your invoices, tracks expenses & income, answers financial questions — all on your device. No cloud, no subscriptions." />
-  <meta name="twitter:image"       content="https://jaslens.com/og-image.png" />
+  <meta name="twitter:image"       content="https://jaklens.com/og-image.png" />
 
   <!-- ══ Theme / PWA ═════════════════════════════════════════════ -->
   <meta name="theme-color" content="#6366f1" />
@@ -42,8 +42,8 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "jaslens.ai",
-    "url": "https://jaslens.com",
+    "name": "jaklens.ai",
+    "url": "https://jaklens.com",
     "description": "Free Windows desktop application for AI-powered invoice management, expense tracking, income tracking, and on-device financial assistant. Runs 100% offline — no cloud, no subscriptions.",
     "applicationCategory": "FinanceApplication",
     "applicationSubCategory": "Invoice Management",
@@ -66,17 +66,75 @@
       "SQLite local database — zero external servers",
       "No internet connection required after setup"
     ],
-    "screenshot": "https://jaslens.com/og-image.png",
+    "screenshot": "https://jaklens.com/og-image.png",
     "author": {
       "@type": "Organization",
-      "name": "jaslens.ai",
-      "url": "https://jaslens.com",
-      "email": "contact@jaslens.com"
+      "name": "jaklens.ai",
+      "url": "https://jaklens.com",
+      "url": "https://jack-codes.com/#contact"
     },
     "potentialAction": {
       "@type": "DownloadAction",
-      "target": "https://jaslens.com/#download"
+      "target": "https://github.com/jakscoduxdev-netizen/jaslens.download/releases/download/v1.0.0/jaslens.ai.Setup.0.0.0.exe"
     }
+  }
+  </script>
+
+  <!-- ══ Structured Data — FAQPage ════════════════════════════════ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is jaklens.ai free to download and use?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. jaklens.ai is completely free — no subscription, no trial period, no account required. Download the Windows installer and use all features at no cost."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does jaklens.ai work offline?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. After a one-time AI model download (~1.2 GB on first launch), jaklens.ai runs 100% offline. Invoice scanning, expense tracking, income tracking, and the AI financial assistant all work without any internet connection."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does jaklens.ai read invoices automatically?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You drag and drop a PDF or image invoice. jaklens.ai uses pdfjs-dist to extract the text, then Qwen2.5 1.5B (a local AI model running via llama.cpp on your CPU or GPU) reads the text and extracts vendor name, invoice number, date, line items, and totals. All processing happens on your machine."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is jaklens.ai a QuickBooks alternative?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For freelancers and small businesses needing invoice management, expense tracking, income tracking, and AI financial Q&A, yes. jaklens.ai covers these core bookkeeping workflows for free, offline, with no subscription. It does not include payroll, bank auto-sync, or multi-entity accounting."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What system requirements does jaklens.ai need?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Minimum: Windows 10/11 64-bit, x64 CPU with AVX2 (Intel Haswell 2013+ or AMD Ryzen), 4 GB RAM, 3 GB free disk space. AI features require the AVX2 CPU. Manual entry, expense tracking, and Excel export work on any supported Windows PC."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does jaklens.ai send my data to the cloud?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. All data is stored in a local SQLite database on your Windows machine. The AI model runs locally via llama.cpp. No network calls are made after the initial model download. jaklens.ai is GDPR-compliant by design."
+        }
+      }
+    ]
   }
   </script>
 
@@ -905,16 +963,16 @@
 <nav aria-label="Main navigation">
   <div class="nav-inner">
     <div class="nav-logo">
-      <img src="favicon.svg" width="32" height="32" alt="jaslens.ai logo" style="display:block;flex-shrink:0;">
-      <span class="grad-text-indigo">jaslens.ai</span>
+      <img src="favicon.svg" width="32" height="32" alt="jaklens.ai logo" style="display:block;flex-shrink:0;">
+      <span class="grad-text-indigo">jaklens.ai</span>
     </div>
     <div class="nav-links">
-      <a href="#features">Features</a>
-      <a href="#assistant">AI Assistant</a>
-      <a href="#privacy">Privacy</a>
-      <a href="#how-it-works">How It Works</a>
-      <a href="#system-requirements">System Requirements</a>
-      <a href="mailto:contact@jaslens.com">Contact</a>
+      <a href="features.html">Features</a>
+      <a href="how-it-works.html">How It Works</a>
+      <a href="vs-quickbooks.html">vs QuickBooks</a>
+      <a href="blog/">Blog</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://jack-codes.com/#contact">Contact</a>
     </div>
     <button class="theme-toggle" id="themeToggle" aria-label="Switch light / dark mode" title="Toggle theme">
       <!-- Sun — visible in dark mode -->
@@ -927,10 +985,10 @@
         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
       </svg>
     </button>
-    <a href="https://github.com/jakscoduxdev-netizen/jaslens.download/releases/tag/v1.0.0" target="_blank" rel="noopener" class="btn-nav-gh" title="View releases on GitHub" aria-label="GitHub releases">
+    <a href="https://github.com/jakscoduxdev-netizen/jaslens.download/releases/download/v1.0.0/jaslens.ai.Setup.0.0.0.exe" target="_blank" rel="noopener" class="btn-nav-gh" title="View releases on GitHub" aria-label="GitHub releases">
       <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
     </a>
-    <a href="https://github.com/jakscoduxdev-netizen/jaslens.download/releases/tag/v1.0.0" target="_blank" rel="noopener" class="btn-nav">Download Free</a>
+    <a href="https://github.com/jakscoduxdev-netizen/jaslens.download/releases/download/v1.0.0/jaslens.ai.Setup.0.0.0.exe" target="_blank" rel="noopener" class="btn-nav">Download Free</a>
     <div class="nav-mobile-toggle" onclick="this.nextElementSibling && console.log('menu')">
       <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
         <path d="M3 12h18M3 6h18M3 18h18"/>
@@ -942,7 +1000,7 @@
 <main id="main-content">
 
 <!-- ═══════════════════════════════════════════════════ HERO -->
-<section class="hero grid-bg" aria-label="Hero — jaslens.ai offline AI finance app">
+<section class="hero grid-bg" aria-label="Hero — jaklens.ai offline AI finance app">
   <div class="container">
     <div class="hero-badge">
       <span class="hero-badge-dot"></span>
@@ -953,10 +1011,10 @@
       <span class="grad-text-indigo">your machine.</span>
     </h1>
     <p class="hero-sub">
-      jaslens.ai reads your invoices with AI, tracks every expense and income entry, and answers financial questions through an on-device assistant — with zero data ever leaving your computer.
+      jaklens.ai reads your invoices with AI, tracks every expense and income entry, and answers financial questions through an on-device assistant — with zero data ever leaving your computer.
     </p>
     <div class="hero-actions">
-      <a href="https://github.com/jakscoduxdev-netizen/jaslens.download/releases/tag/v1.0.0" target="_blank" rel="noopener" class="btn btn-primary">
+      <a href="https://github.com/jakscoduxdev-netizen/jaslens.download/releases/download/v1.0.0/jaslens.ai.Setup.0.0.0.exe" target="_blank" rel="noopener" class="btn btn-primary">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <path d="M4 16v1a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-1m-4-4-4 4m0 0-4-4m4 4V4"/>
         </svg>
@@ -982,14 +1040,14 @@
           <span class="mockup-dot" style="background:#ff5f57"></span>
           <span class="mockup-dot" style="background:#febc2e"></span>
           <span class="mockup-dot" style="background:#28c840"></span>
-          <span style="margin-left:12px;font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace">jaslens.ai — Invoice & Finance Manager</span>
+          <span style="margin-left:12px;font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace">jaklens.ai — Invoice & Finance Manager</span>
         </div>
         <div class="mockup-app">
           <!-- Sidebar -->
           <div class="mockup-sidebar">
             <div class="mock-logo">
               <div class="mock-logo-icon"></div>
-              jaslens.ai
+              jaklens.ai
             </div>
             <div class="mock-nav-section">
               <div class="mock-nav-label">Finance</div>
@@ -1362,14 +1420,14 @@
 
     <!-- Comparison table -->
     <div style="margin-top:72px;text-align:center;margin-bottom:32px">
-      <h3 style="font-size:22px;font-weight:800;letter-spacing:-0.5px">jaslens.ai vs cloud alternatives</h3>
+      <h3 style="font-size:22px;font-weight:800;letter-spacing:-0.5px">jaklens.ai vs cloud alternatives</h3>
     </div>
     <div class="compare-wrap">
       <table class="compare-table">
         <thead>
           <tr>
             <th>Feature</th>
-            <th class="highlight">jaslens.ai</th>
+            <th class="highlight">jaklens.ai</th>
             <th>QuickBooks Online</th>
             <th>Zoho Books</th>
           </tr>
@@ -1426,7 +1484,7 @@
 <div class="divider"></div>
 
 <!-- ═══════════════════════════════════════════════════ HOW IT WORKS -->
-<section class="section" id="how-it-works" aria-label="How jaslens.ai works">
+<section class="section" id="how-it-works" aria-label="How jaklens.ai works">
   <div class="container">
     <div style="text-align:center;margin-bottom:0">
       <div class="section-label amber">
@@ -1568,14 +1626,14 @@
 <div class="divider"></div>
 
 <!-- ═══════════════════════════════════════════════════ DOWNLOAD CTA -->
-<section class="cta-section" id="download" aria-label="Download jaslens.ai">
+<section class="cta-section" id="download" aria-label="Download jaklens.ai">
   <div class="cta-glow"></div>
   <div class="container" style="position:relative;z-index:1">
     <div class="section-label indigo" style="margin-bottom:24px">Free Download</div>
     <h2 class="grad-text">Take control of<br>your finances today.</h2>
-    <p>Download jaslens.ai for free. Run it on your Windows PC. Your invoices, your data, your AI — no cloud required.</p>
+    <p>Download jaklens.ai for free. Run it on your Windows PC. Your invoices, your data, your AI — no cloud required.</p>
     <div class="cta-actions">
-      <a href="https://github.com/jakscoduxdev-netizen/jaslens.download/releases/tag/v1.0.0" class="btn btn-primary" style="font-size:16px;padding:16px 36px">
+      <a href="https://github.com/jakscoduxdev-netizen/jaslens.download/releases/download/v1.0.0/jaslens.ai.Setup.0.0.0.exe" class="btn btn-primary" style="font-size:16px;padding:16px 36px">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <path d="M4 16v1a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-1m-4-4-4 4m0 0-4-4m4 4V4"/>
         </svg>
@@ -1598,7 +1656,7 @@
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
         System Requirements
       </div>
-      <h2 class="section-h" style="margin-bottom:10px">What your PC needs<br>to run jaslens.ai</h2>
+      <h2 class="section-h" style="margin-bottom:10px">What your PC needs<br>to run jaklens.ai</h2>
       <p class="section-sub" style="margin:0 auto;text-align:center">
         The AI Invoice OCR and AI Financial Assistant run a 1.5B-parameter model entirely on your machine via llama.cpp. A capable CPU or GPU is required for these features to function.
       </p>
@@ -1700,12 +1758,19 @@
       </div>
       <div class="team-banner-body">
         <h3>Need a cloud version or ERP integration?</h3>
-        <p>jaslens.ai is built for solo use — fully offline and private. If you need a multi-user network deployment, or want to automatically sync your AI-extracted invoice data with your existing ERP applications (like SAP, QuickBooks, NetSuite, Zoho, or Microsoft Dynamics), we can deliver a customized integration for your business. Let's build your workflow together.</p>
-        <a href="mailto:contact@jaslens.com" class="team-banner-link">
-          Get in touch
-          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          contact@jaslens.com
-        </a>
+        <p>jaklens.ai is built for solo use — fully offline and private. If you need a multi-user network deployment, or want to automatically sync your AI-extracted invoice data with your existing ERP applications (like SAP, QuickBooks, NetSuite, Zoho, or Microsoft Dynamics), we can deliver a customized integration for your business. Let's build your workflow together.</p>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+          <a href="https://jack-codes.com/#contact" target="_blank" rel="noopener" class="team-banner-link">
+            Get in touch
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            jack-codes.com
+          </a>
+          <a href="https://jack-codes.com/" target="_blank" rel="noopener" class="team-banner-link" style="color:#a5b4fc">
+            Developer Portfolio
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            jack-codes.com
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -1718,17 +1783,21 @@
   <div class="container">
     <div class="footer-inner">
       <div class="footer-logo">
-        <img src="favicon.svg" width="28" height="28" alt="jaslens.ai logo" style="display:block;flex-shrink:0;">
-        <span class="grad-text-indigo">jaslens.ai</span>
+        <img src="favicon.svg" width="28" height="28" alt="jaklens.ai logo" style="display:block;flex-shrink:0;">
+        <span class="grad-text-indigo">jaklens.ai</span>
       </div>
       <div class="footer-links">
-        <a href="#features">Features</a>
-        <a href="#privacy">Privacy</a>
-        <a href="#download">Download</a>
-        <a href="mailto:contact@jaslens.com">Contact</a>
+        <a href="features.html">Features</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="vs-quickbooks.html">vs QuickBooks</a>
+        <a href="download.html">Download</a>
+        <a href="blog/">Blog</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="https://jack-codes.com/#contact">Contact</a>
+        <a href="https://jack-codes.com/" target="_blank" rel="noopener">Developer</a>
       </div>
       <div class="footer-copy">
-        © 2025 jaslens.ai · Built with Angular, Electron & llama.cpp
+        © 2025 jaklens.ai · Built with Angular, Electron & llama.cpp
       </div>
     </div>
   </div>
@@ -1740,7 +1809,7 @@
   const html = document.documentElement;
 
   // Restore saved preference on load
-  if (localStorage.getItem('jaslensTh') === 'light') {
+  if (localStorage.getItem('jaklensTh') === 'light') {
     html.setAttribute('data-theme', 'light');
   }
 
@@ -1748,10 +1817,10 @@
     const isLight = html.getAttribute('data-theme') === 'light';
     if (isLight) {
       html.removeAttribute('data-theme');
-      localStorage.setItem('jaslensTh', 'dark');
+      localStorage.setItem('jaklensTh', 'dark');
     } else {
       html.setAttribute('data-theme', 'light');
-      localStorage.setItem('jaslensTh', 'light');
+      localStorage.setItem('jaklensTh', 'light');
     }
   });
 

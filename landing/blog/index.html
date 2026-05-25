@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Blog — jaklens.ai | Offline Invoicing, AI Finance & Bookkeeping Tips</title>
+  <meta name="description" content="The jaklens.ai blog — guides and insights on offline invoice management, AI-powered bookkeeping, GDPR-compliant finance tools, and free QuickBooks alternatives for freelancers." />
+  <meta name="keywords" content="offline invoice management blog, AI bookkeeping tips, free accounting software guide, QuickBooks alternative blog, GDPR invoice software, small business finance tips, freelancer bookkeeping" />
+  <meta name="author" content="jaklens.ai" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://jaklens.com/blog/" />
+
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content="https://jaklens.com/blog/" />
+  <meta property="og:site_name"   content="jaklens.ai" />
+  <meta property="og:title"       content="Blog — jaklens.ai | Offline Invoicing & AI Finance" />
+  <meta property="og:description" content="Guides on offline invoice management, AI bookkeeping, GDPR-compliant finance, and free QuickBooks alternatives." />
+  <meta property="og:image"       content="https://jaklens.com/og-image.png" />
+
+  <meta name="theme-color" content="#6366f1" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "jaklens.ai Blog",
+    "url": "https://jaklens.com/blog/",
+    "description": "Guides on offline invoice management, AI bookkeeping, and free accounting software alternatives.",
+    "publisher": { "@type": "Organization", "name": "jaklens.ai", "url": "https://jaklens.com" }
+  }
+  </script>
+
+  <link rel="stylesheet" href="/shared.css" />
+  <style>
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 28px; margin-top: 56px;
+    }
+    .blog-card {
+      background: var(--bg1); border: 1px solid var(--border);
+      border-radius: var(--r); overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+      display: flex; flex-direction: column;
+    }
+    .blog-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+    .blog-card-img {
+      height: 160px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .blog-card-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+    .blog-tag {
+      display: inline-block; padding: 3px 10px; border-radius: 20px;
+      font-size: 11px; font-weight: 700; margin-bottom: 12px;
+    }
+    .tag-indigo  { background: rgba(99,102,241,0.1);  color: #a5b4fc; border: 1px solid rgba(99,102,241,0.2); }
+    .tag-emerald { background: rgba(16,185,129,0.1);  color: var(--emerald); border: 1px solid rgba(16,185,129,0.2); }
+    .tag-violet  { background: rgba(139,92,246,0.1);  color: #c4b5fd; border: 1px solid rgba(139,92,246,0.2); }
+    .tag-amber   { background: rgba(245,158,11,0.1);  color: var(--amber); border: 1px solid rgba(245,158,11,0.2); }
+    .tag-rose    { background: rgba(244,63,94,0.1);   color: var(--rose); border: 1px solid rgba(244,63,94,0.2); }
+    .blog-card h2 { font-size: 17px; font-weight: 700; margin-bottom: 10px; line-height: 1.4; }
+    .blog-card p  { font-size: 13px; color: var(--text2); line-height: 1.65; flex: 1; }
+    .blog-card-footer { padding: 16px 24px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .blog-card-meta { font-size: 12px; color: var(--text3); }
+    .blog-read-more { font-size: 13px; font-weight: 600; color: #a5b4fc; display: flex; align-items: center; gap: 5px; }
+    .blog-read-more:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+
+<nav aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <img src="/favicon.svg" width="32" height="32" alt="jaklens.ai logo" style="display:block;flex-shrink:0;border-radius:6px;">
+      <span class="grad-text-indigo">jaklens.ai</span>
+    </a>
+    <div class="nav-links">
+      <a href="/features.html">Features</a>
+      <a href="/how-it-works.html">How It Works</a>
+      <a href="/vs-quickbooks.html">vs QuickBooks</a>
+      <a href="/blog/" style="color:var(--text)">Blog</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="https://jack-codes.com/#contact" rel="noopener">Contact</a>
+    </div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      <svg class="icon-sun" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="icon-moon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <a href="https://github.com/jakscoduxdev-netizen/jaslens.download/releases/download/v1.0.0/jaslens.ai.Setup.0.0.0.exe" target="_blank" rel="noopener" class="btn-nav">Download Free</a>
+  </div>
+</nav>
+
+<main id="main-content" style="padding-top:64px">
+
+<nav aria-label="Breadcrumb" style="padding:16px 0 0">
+  <div class="container">
+    <ol class="breadcrumb">
+      <li><a href="/">Home</a></li>
+      <li aria-current="page">Blog</li>
+    </ol>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section style="padding:64px 0 56px">
+  <div class="container">
+    <div class="section-label indigo" style="margin-bottom:16px">Blog</div>
+    <h1 style="font-size:clamp(1.8rem,4vw,3rem);font-weight:900;letter-spacing:-1.2px;margin-bottom:12px">
+      Offline Invoicing &amp; AI Finance — <span class="grad-text-indigo">Guides &amp; Tips</span>
+    </h1>
+    <p style="font-size:1.05rem;color:var(--text2);max-width:580px;line-height:1.65">
+      Practical guides for freelancers and small businesses: how to manage invoices offline, compare bookkeeping tools, and use AI to understand your finances — without giving your data to the cloud.
+    </p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BLOG GRID -->
+<section class="section">
+  <div class="container">
+    <div class="blog-grid">
+
+      <!-- Post 1 -->
+      <article class="blog-card">
+        <div class="blog-card-img" style="background:linear-gradient(135deg,rgba(99,102,241,0.12),rgba(139,92,246,0.08))">
+          <svg width="64" height="64" fill="none" stroke="rgba(99,102,241,0.4)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+          </svg>
+        </div>
+        <div class="blog-card-body">
+          <span class="blog-tag tag-indigo">Offline Finance</span>
+          <h2><a href="/blog/why-offline-invoicing.html" style="color:inherit">Why You Should Manage Invoices Offline in 2026</a></h2>
+          <p>Cloud accounting stores your most sensitive financial data on servers you don't control. Here's why offline-first invoice management is the smarter choice for freelancers and small businesses.</p>
+        </div>
+        <div class="blog-card-footer">
+          <span class="blog-card-meta">May 2025 · 6 min read</span>
+          <a href="/blog/why-offline-invoicing.html" class="blog-read-more">Read →</a>
+        </div>
+      </article>
+
+      <!-- Post 2 -->
+      <article class="blog-card">
+        <div class="blog-card-img" style="background:linear-gradient(135deg,rgba(139,92,246,0.12),rgba(99,102,241,0.08))">
+          <svg width="64" height="64" fill="none" stroke="rgba(139,92,246,0.4)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <path d="M8 13h2.5a1.5 1.5 0 0 1 0 3H8v-3zm0 3v2"/>
+          </svg>
+        </div>
+        <div class="blog-card-body">
+          <span class="blog-tag tag-violet">AI &amp; OCR</span>
+          <h2><a href="/blog/ai-invoice-ocr-explained.html" style="color:inherit">AI Invoice OCR Explained: How Local AI Reads Your PDFs</a></h2>
+          <p>How does AI invoice OCR actually work? We break down the full pipeline — from PDF text extraction with pdfjs to structured data parsing with Qwen2.5 running locally via llama.cpp.</p>
+        </div>
+        <div class="blog-card-footer">
+          <span class="blog-card-meta">May 2025 · 7 min read</span>
+          <a href="/blog/ai-invoice-ocr-explained.html" class="blog-read-more">Read →</a>
+        </div>
+      </article>
+
+      <!-- Post 3 -->
+      <article class="blog-card">
+        <div class="blog-card-img" style="background:linear-gradient(135deg,rgba(16,185,129,0.1),rgba(6,182,212,0.06))">
+          <svg width="64" height="64" fill="none" stroke="rgba(16,185,129,0.4)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+        </div>
+        <div class="blog-card-body">
+          <span class="blog-tag tag-emerald">Comparison</span>
+          <h2><a href="/blog/quickbooks-vs-jaklens.html" style="color:inherit">QuickBooks vs jaklens.ai — Which Is Right for You?</a></h2>
+          <p>QuickBooks is powerful but costs $30–200/month and lives in the cloud. jaklens.ai is free and offline. An honest comparison for freelancers and small businesses deciding between the two.</p>
+        </div>
+        <div class="blog-card-footer">
+          <span class="blog-card-meta">May 2025 · 8 min read</span>
+          <a href="/blog/quickbooks-vs-jaklens.html" class="blog-read-more">Read →</a>
+        </div>
+      </article>
+
+      <!-- Post 4 -->
+      <article class="blog-card">
+        <div class="blog-card-img" style="background:linear-gradient(135deg,rgba(245,158,11,0.1),rgba(244,63,94,0.06))">
+          <svg width="64" height="64" fill="none" stroke="rgba(245,158,11,0.4)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <ellipse cx="12" cy="6" rx="8" ry="2.5"/>
+            <path d="M4 6v4c0 1.38 3.58 2.5 8 2.5S20 11.38 20 10V6"/>
+            <path d="M4 10v4c0 1.38 3.58 2.5 8 2.5S20 15.38 20 14v-4"/>
+          </svg>
+        </div>
+        <div class="blog-card-body">
+          <span class="blog-tag tag-amber">Comparison</span>
+          <h2><a href="/blog/frappe-books-alternative.html" style="color:inherit">Frappe Books Alternative: jaklens.ai vs Frappe Books vs Wave</a></h2>
+          <p>Comparing the best free bookkeeping tools of 2025: Frappe Books, Wave Accounting, and jaklens.ai. Which offline-first option fits your workflow?</p>
+        </div>
+        <div class="blog-card-footer">
+          <span class="blog-card-meta">May 2025 · 6 min read</span>
+          <a href="/blog/frappe-books-alternative.html" class="blog-read-more">Read →</a>
+        </div>
+      </article>
+
+      <!-- Post 5 -->
+      <article class="blog-card">
+        <div class="blog-card-img" style="background:linear-gradient(135deg,rgba(244,63,94,0.1),rgba(139,92,246,0.06))">
+          <svg width="64" height="64" fill="none" stroke="rgba(244,63,94,0.4)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77 6.82 21l1.18-6.88-5-4.87 6.91-1z"/>
+          </svg>
+        </div>
+        <div class="blog-card-body">
+          <span class="blog-tag tag-rose">Roundup</span>
+          <h2><a href="/blog/best-free-invoice-software-2026.html" style="color:inherit">Best Free Invoice Software for 2026 — Offline-First Picks</a></h2>
+          <p>The definitive list of free invoice software in 2026, ranked for privacy, offline capability, AI features, and ease of use. No subscriptions, no cloud lock-in.</p>
+        </div>
+        <div class="blog-card-footer">
+          <span class="blog-card-meta">May 2025 · 9 min read</span>
+          <a href="/blog/best-free-invoice-software-2026.html" class="blog-read-more">Read →</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<section class="section-sm">
+  <div class="container" style="text-align:center">
+    <h2 style="font-size:clamp(1.4rem,3.5vw,2.2rem);font-weight:900;letter-spacing:-1px;margin-bottom:14px">
+      Ready to try offline AI invoice management?
+    </h2>
+    <p style="color:var(--text2);font-size:15px;margin-bottom:28px">Free for Windows · No account · No cloud</p>
+    <a href="https://github.com/jakscoduxdev-netizen/jaslens.download/releases/download/v1.0.0/jaslens.ai.Setup.0.0.0.exe"
+       target="_blank" rel="noopener" class="btn btn-primary">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download jaklens.ai Free
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer style="border-top:1px solid var(--border);padding:40px 0">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="/" class="nav-logo" style="margin-bottom:8px">
+          <img src="/favicon.svg" width="28" height="28" alt="jaklens.ai" style="border-radius:6px">
+          <span class="grad-text-indigo" style="font-size:16px">jaklens.ai</span>
+        </a>
+        <p style="font-size:13px;color:var(--text3);max-width:240px;line-height:1.6">Free offline AI invoice management for Windows.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/features.html">Features</a>
+        <a href="/how-it-works.html">How It Works</a>
+        <a href="/vs-quickbooks.html">vs QuickBooks</a>
+        <a href="/download.html">Download</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/blog/">Blog</a>
+        <a href="https://jack-codes.com/#contact" rel="noopener">Contact</a>
+        <a href="https://jack-codes.com/" target="_blank" rel="noopener">Developer</a>
+      </div>
+      <div class="footer-copy">© 2025 jaklens.ai · Built with Electron &amp; llama.cpp</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const tt = document.getElementById('themeToggle');
+  const html = document.documentElement;
+  if (localStorage.getItem('jaklensTh') === 'light') html.setAttribute('data-theme','light');
+  function syncIcons() {
+    const light = html.getAttribute('data-theme') === 'light';
+    document.querySelectorAll('.icon-sun').forEach(e => e.style.display = light ? 'none' : 'block');
+    document.querySelectorAll('.icon-moon').forEach(e => e.style.display = light ? 'block' : 'none');
+  }
+  syncIcons();
+  tt.addEventListener('click', () => {
+    const light = html.getAttribute('data-theme') === 'light';
+    light ? html.removeAttribute('data-theme') : html.setAttribute('data-theme','light');
+    localStorage.setItem('jaklensTh', light ? 'dark' : 'light');
+    syncIcons();
+  });
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; } });
+  }, { threshold: 0.06 });
+  document.querySelectorAll('.blog-card').forEach(el => {
+    el.style.opacity='0'; el.style.transform='translateY(24px)'; el.style.transition='opacity 0.4s ease, transform 0.4s ease';
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>

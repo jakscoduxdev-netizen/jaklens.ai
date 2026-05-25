@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Privacy Policy — jaklens.ai | GDPR-Compliant Offline Invoice Software</title>
+  <meta name="description" content="jaklens.ai privacy policy. All data stays on your machine. No cloud, no analytics, no telemetry. GDPR-compliant offline invoice and finance software for Windows." />
+  <meta name="keywords" content="GDPR compliant invoice software offline, privacy invoice app, no data collection accounting software, offline bookkeeping GDPR, local invoice tracker privacy, jaklens privacy policy" />
+  <meta name="author" content="jaklens.ai" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://jaklens.com/privacy.html" />
+
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content="https://jaklens.com/privacy.html" />
+  <meta property="og:site_name"   content="jaklens.ai" />
+  <meta property="og:title"       content="Privacy Policy — jaklens.ai | GDPR-Compliant Offline Finance" />
+  <meta property="og:description" content="jaklens.ai stores all data locally on your Windows PC. No cloud, no analytics, no cookies, no telemetry. Your financial data is yours alone." />
+  <meta property="og:image"       content="https://jaklens.com/og-image.png" />
+
+  <meta name="twitter:card"        content="summary" />
+  <meta name="twitter:title"       content="Privacy Policy — jaklens.ai" />
+  <meta name="twitter:description" content="All data stays on your machine. No cloud, no analytics, no tracking." />
+
+  <meta name="theme-color" content="#6366f1" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home",    "item": "https://jaklens.com" },
+          { "@type": "ListItem", "position": 2, "name": "Privacy", "item": "https://jaklens.com/privacy.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does jaklens.ai collect any personal data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. jaklens.ai collects zero personal data. There are no analytics, no crash reporting SDKs, no telemetry, no cookies, and no user accounts. The application makes no outbound network requests after the initial AI model download."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is jaklens.ai GDPR compliant?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, by design. Since jaklens.ai stores all data locally on your machine and transmits nothing to any server, it is inherently GDPR-compliant. There is no data controller relationship, no processing agreement needed, and no data subject rights to manage because no data leaves your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where is my financial data stored?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "All invoices, expenses, income records, and AI conversation history are stored in a SQLite database file in your Windows user AppData folder. You fully own and control this file."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="/shared.css" />
+  <style>
+    .privacy-toc {
+      background: var(--bg1); border: 1px solid var(--border);
+      border-radius: var(--r); padding: 24px 28px; margin-top: 40px;
+    }
+    .privacy-toc h3 { font-size: 13px; font-weight: 700; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 14px; }
+    .privacy-toc ol { list-style: decimal; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+    .privacy-toc li a { font-size: 14px; color: #a5b4fc; }
+    .privacy-toc li a:hover { text-decoration: underline; }
+    .prose { max-width: 760px; }
+    .prose h2 { font-size: 1.4rem; font-weight: 800; margin: 48px 0 16px; padding-top: 24px; border-top: 1px solid var(--border); }
+    .prose h2:first-of-type { border-top: none; margin-top: 40px; }
+    .prose p { font-size: 15px; color: var(--text2); line-height: 1.75; margin-bottom: 16px; }
+    .prose ul { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+    .prose ul li { font-size: 14px; color: var(--text2); display: flex; gap: 10px; align-items: flex-start; line-height: 1.65; }
+    .prose ul li::before { content: "–"; flex-shrink: 0; color: var(--text3); margin-top: 1px; }
+    .prose strong { color: var(--text); }
+    .prose a { color: #a5b4fc; text-decoration: underline; text-underline-offset: 3px; }
+    .prose a:hover { color: var(--text); }
+    .highlight-box {
+      background: rgba(16,185,129,0.05); border: 1px solid rgba(16,185,129,0.2);
+      border-radius: 10px; padding: 20px 24px; margin: 24px 0;
+    }
+    .highlight-box p { color: var(--text); margin: 0; }
+    .faq-list { margin-top: 48px; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-q {
+      width: 100%; background: none; border: none; color: var(--text);
+      font-size: 16px; font-weight: 600; padding: 22px 0;
+      display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer; text-align: left; gap: 16px;
+    }
+    .faq-q svg { flex-shrink: 0; transition: transform 0.25s; color: var(--text3); }
+    .faq-item.open .faq-q svg { transform: rotate(180deg); }
+    .faq-a { display: none; padding: 0 0 22px; color: var(--text2); font-size: 15px; line-height: 1.7; }
+    .faq-item.open .faq-a { display: block; }
+  </style>
+</head>
+<body>
+
+<nav aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <img src="/favicon.svg" width="32" height="32" alt="jaklens.ai logo" style="display:block;flex-shrink:0;border-radius:6px;">
+      <span class="grad-text-indigo">jaklens.ai</span>
+    </a>
+    <div class="nav-links">
+      <a href="/features.html">Features</a>
+      <a href="/how-it-works.html">How It Works</a>
+      <a href="/vs-quickbooks.html">vs QuickBooks</a>
+      <a href="/blog/">Blog</a>
+      <a href="/privacy.html" style="color:var(--text)">Privacy</a>
+      <a href="https://jack-codes.com/#contact" rel="noopener">Contact</a>
+    </div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      <svg class="icon-sun" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="icon-moon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <a href="https://github.com/jakscoduxdev-netizen/jaslens.download/releases/download/v1.0.0/jaslens.ai.Setup.0.0.0.exe" target="_blank" rel="noopener" class="btn-nav">Download Free</a>
+  </div>
+</nav>
+
+<main id="main-content" style="padding-top:64px">
+
+<nav aria-label="Breadcrumb" style="padding:16px 0 0">
+  <div class="container">
+    <ol class="breadcrumb">
+      <li><a href="/">Home</a></li>
+      <li aria-current="page">Privacy</li>
+    </ol>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section style="padding:64px 0 48px">
+  <div class="container">
+    <div class="section-label emerald" style="margin-bottom:20px">Privacy Policy</div>
+    <h1 style="font-size:clamp(1.8rem,4vw,3rem);font-weight:900;letter-spacing:-1.2px;max-width:700px;line-height:1.2;margin-bottom:16px">
+      Your data never leaves<br><span class="grad-text-indigo">your machine.</span>
+    </h1>
+    <p style="font-size:1.05rem;color:var(--text2);max-width:560px;line-height:1.65">
+      jaklens.ai is built on a simple principle: your financial data is yours alone. We don't collect it, we don't store it, we don't see it. Period.
+    </p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+      <span style="display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:20px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);font-size:13px;font-weight:600;color:var(--emerald)">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        GDPR Compliant by Design
+      </span>
+      <span style="display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:20px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);font-size:13px;font-weight:600;color:var(--emerald)">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        Zero Data Collection
+      </span>
+      <span style="display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:20px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);font-size:13px;font-weight:600;color:var(--emerald)">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        No Cookies · No Analytics
+      </span>
+    </div>
+    <p style="font-size:12px;color:var(--text3);margin-top:20px">Last updated: May 2025</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTENT -->
+<section style="padding:56px 0 80px">
+  <div class="container prose">
+
+    <div class="highlight-box">
+      <p><strong>TL;DR:</strong> jaklens.ai collects no data of any kind. All your invoices, expenses, income, and AI conversations are stored in a local SQLite database on your Windows PC. Nothing is transmitted to any server. Ever.</p>
+    </div>
+
+    <div class="privacy-toc">
+      <h3>Table of Contents</h3>
+      <ol>
+        <li><a href="#data-collected">Data We Collect</a></li>
+        <li><a href="#data-storage">Where Data Is Stored</a></li>
+        <li><a href="#network">Network Activity</a></li>
+        <li><a href="#ai-privacy">AI & Your Financial Data</a></li>
+        <li><a href="#gdpr">GDPR Compliance</a></li>
+        <li><a href="#website">This Website (jaklens.com)</a></li>
+        <li><a href="#third-parties">Third-Party Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ol>
+    </div>
+
+    <h2 id="data-collected">1. Data We Collect</h2>
+    <p><strong>None.</strong></p>
+    <p>jaklens.ai does not collect, transmit, or store any personal information on any server we operate or have access to. This includes:</p>
+    <ul>
+      <li>No user accounts or registration data</li>
+      <li>No invoice or financial data</li>
+      <li>No usage analytics or behavioral tracking</li>
+      <li>No crash reports or error logs</li>
+      <li>No device identifiers, IP addresses, or fingerprinting</li>
+      <li>No cookies of any kind</li>
+      <li>No advertising identifiers</li>
+    </ul>
+
+    <h2 id="data-storage">2. Where Data Is Stored</h2>
+    <p>All data you create in jaklens.ai — invoices, expenses, income records, AI conversation history, and settings — is stored in a <strong>SQLite database file</strong> on your local Windows machine at:</p>
+    <pre style="background:var(--bg1);border:1px solid var(--border);border-radius:8px;padding:14px 18px;font-size:13px;color:#a5b4fc;overflow-x:auto;margin:12px 0">%APPDATA%\jaklens.ai\data\jaklens.db</pre>
+    <p>You own this file. You can copy it, back it up to an external drive, delete it, or inspect it with any SQLite client at any time. Uninstalling jaklens.ai does not automatically delete this file — you remain in control of your data after uninstallation.</p>
+
+    <h2 id="network">3. Network Activity</h2>
+    <p>jaklens.ai makes exactly <strong>one type of outbound network request</strong>: the initial download of the Qwen2.5 1.5B GGUF AI model from Hugging Face's model hosting (approximately 1.2 GB). This is a one-time event that occurs on first launch.</p>
+    <p>After this model is downloaded and saved locally:</p>
+    <ul>
+      <li>No further network requests are made by the application</li>
+      <li>The AI model runs entirely on your CPU or GPU</li>
+      <li>Invoice scanning, expense tracking, income tracking, AI assistant, and all other features work fully offline</li>
+    </ul>
+    <p>A strict Content Security Policy (CSP) is enforced in the Electron renderer process to block any accidental or unauthorized external network calls.</p>
+
+    <h2 id="ai-privacy">4. AI &amp; Your Financial Data</h2>
+    <p>The AI features in jaklens.ai (invoice OCR and financial assistant) are powered by <strong>Qwen2.5 1.5B running locally via llama.cpp</strong>. This is fundamentally different from cloud AI services like ChatGPT, Gemini, or Copilot:</p>
+    <ul>
+      <li>Your invoice text is never sent to Alibaba, OpenAI, Anthropic, Google, or any other AI provider</li>
+      <li>The AI model runs entirely in-process on your hardware</li>
+      <li>Conversation history is stored in your local SQLite database, not on any server</li>
+      <li>Model weights are downloaded once from Hugging Face (a standard model distribution CDN) and then used locally — no telemetry data is returned to Hugging Face</li>
+    </ul>
+
+    <h2 id="gdpr">5. GDPR Compliance</h2>
+    <p>jaklens.ai is designed with privacy as a first principle, not a checkbox. Because <strong>no personal data is collected, transmitted, or processed outside your device</strong>, many GDPR requirements are structurally inapplicable:</p>
+    <ul>
+      <li><strong>No data controller relationship.</strong> We do not process personal data on your behalf.</li>
+      <li><strong>No data processing agreement required.</strong> There is no server-side processing.</li>
+      <li><strong>No data subject rights to manage.</strong> All data is under your direct control.</li>
+      <li><strong>No cookie consent banners needed.</strong> The application uses no cookies or tracking.</li>
+      <li><strong>No breach notification obligations.</strong> We have no data to breach.</li>
+    </ul>
+    <p>This makes jaklens.ai an ideal tool for European freelancers, consultants, and small businesses operating under GDPR requirements.</p>
+
+    <h2 id="website">6. This Website (jaklens.com)</h2>
+    <p>This website (jaklens.com) is a static HTML site hosted on Cloudflare Pages. Cloudflare may log standard server access logs (IP address, request path, timestamp) as part of its infrastructure operation. We do not add any additional analytics, tracking pixels, or third-party scripts to this website.</p>
+    <p>We do not use Google Analytics, Facebook Pixel, Hotjar, or any similar service. We do not set cookies from jaklens.com.</p>
+
+    <h2 id="third-parties">7. Third-Party Services</h2>
+    <p>The only third-party services involved in jaklens.ai are:</p>
+    <ul>
+      <li><strong>GitHub Releases</strong> — hosts the installer download. GitHub's own privacy policy governs that interaction.</li>
+      <li><strong>Hugging Face (model CDN)</strong> — serves the AI model file on first launch. Hugging Face's privacy policy governs that interaction.</li>
+      <li><strong>Cloudflare Pages</strong> — hosts this website. Cloudflare's privacy policy governs server logs.</li>
+    </ul>
+    <p>None of these services receive any of your financial data or invoice content.</p>
+
+    <h2 id="contact">8. Contact</h2>
+    <p>For privacy-related questions, contact the developer via the portfolio at <a href="https://jack-codes.com/#contact" rel="noopener">jack-codes.com</a>.</p>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FAQ -->
+<section class="section-sm">
+  <div class="container" style="max-width:760px">
+    <div style="text-align:center">
+      <div class="section-label amber" style="margin:0 auto 16px">Privacy FAQ</div>
+      <h2 style="font-size:clamp(1.4rem,3vw,2rem);font-weight:900;letter-spacing:-0.8px">Common privacy questions</h2>
+    </div>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Does jaklens.ai collect any personal data?
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">No. Zero personal data is collected. No analytics, no crash reporting, no telemetry, no cookies, no accounts. The app makes no outbound requests after the initial model download.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Is jaklens.ai GDPR compliant?
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">Yes, by design. Since nothing leaves your device, there is no data processing relationship, no consent required, and no data subject rights to manage. It's GDPR-compliant because it structurally cannot collect data.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Where is my financial data stored?
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">In a SQLite database in your Windows AppData folder (%APPDATA%\jaklens.ai\data\jaklens.db). You own the file — copy it, back it up, or delete it anytime.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Does the AI send my invoices to any cloud?
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">No. The AI model (Qwen2.5 1.5B) runs locally on your machine via llama.cpp. Your invoice text is processed in-memory on your CPU or GPU. It is never sent to Alibaba, OpenAI, or any AI API.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          What happens to my data when I uninstall?
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">Your data remains on your machine at %APPDATA%\jaklens.ai. The uninstaller removes the application files but does not delete your database. You must manually delete the AppData folder if you want to fully remove all traces.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer style="border-top:1px solid var(--border);padding:40px 0">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="/" class="nav-logo" style="margin-bottom:8px">
+          <img src="/favicon.svg" width="28" height="28" alt="jaklens.ai" style="border-radius:6px">
+          <span class="grad-text-indigo" style="font-size:16px">jaklens.ai</span>
+        </a>
+        <p style="font-size:13px;color:var(--text3);max-width:240px;line-height:1.6">Free offline AI invoice management for Windows.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/features.html">Features</a>
+        <a href="/how-it-works.html">How It Works</a>
+        <a href="/vs-quickbooks.html">vs QuickBooks</a>
+        <a href="/download.html">Download</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/blog/">Blog</a>
+        <a href="https://jack-codes.com/#contact" rel="noopener">Contact</a>
+        <a href="https://jack-codes.com/" target="_blank" rel="noopener">Developer</a>
+      </div>
+      <div class="footer-copy">© 2025 jaklens.ai · Built with Electron &amp; llama.cpp</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const tt = document.getElementById('themeToggle');
+  const html = document.documentElement;
+  if (localStorage.getItem('jaklensTh') === 'light') html.setAttribute('data-theme','light');
+  function syncIcons() {
+    const light = html.getAttribute('data-theme') === 'light';
+    document.querySelectorAll('.icon-sun').forEach(e => e.style.display = light ? 'none' : 'block');
+    document.querySelectorAll('.icon-moon').forEach(e => e.style.display = light ? 'block' : 'none');
+  }
+  syncIcons();
+  tt.addEventListener('click', () => {
+    const light = html.getAttribute('data-theme') === 'light';
+    light ? html.removeAttribute('data-theme') : html.setAttribute('data-theme','light');
+    localStorage.setItem('jaklensTh', light ? 'dark' : 'light');
+    syncIcons();
+  });
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+  });
+</script>
+</body>
+</html>
