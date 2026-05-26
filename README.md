@@ -59,3 +59,65 @@ ollama pull llama3.2-vision
 - **Styling**: Tailwind CSS v4
 - **PDF Engine**: pdfjs-dist
 - **AI Engine**: Ollama API (Local Client-Side)
+
+# Features
+
+### Invoice Reading with Local AI
+
+jaklens.ai can read invoices from PDFs and images using locally running AI models powered by Qwen2.5 and llama.cpp.
+
+### Ask Questions About Your Data
+
+Search your expenses and income naturally without manually filtering spreadsheets or tables.
+
+### Local Database
+
+All your data is stored locally in SQLite, so you stay in control of your information.
+
+### Supports Common Invoice Formats
+
+Works with PDF, PNG, JPG, and WEBP invoice files.
+
+### Offline by Default
+
+No internet connection is needed after the application is installed.
+
+### Free to Use
+
+No subscriptions, accounts, or locked features.
+
+
+
+# System Requirements
+
+| Minimum              | Recommended         |
+| -------------------- | ------------------- |
+| Windows 10 (64-bit)  | Windows 11 (64-bit) |
+| 4 GB RAM             | 8 GB RAM            |
+| 2 GB free storage    | 5 GB free storage   |
+| Modern x64 processor | 4+ CPU cores        |
+
+An internet connection is not required after installation.
+
+---
+
+# Privacy
+
+jaklens.ai is built to work locally on your machine.
+
+* No accounts
+* No analytics
+* No telemetry
+* No cloud processing
+
+Your invoices and financial data remain on your computer, and the AI runs locally using llama.cpp.
+
+---
+
+Website: https://jaklens.com
+How It Works: https://jaklens.com/how-it-works.html
+Features: https://jaklens.com/features.html
+vs QuickBooks: https://jaklens.com/vs-quickbooks.html
+Blog: https://jaklens.com/blog/index.html
+Developer: https://jack-codes.com
+
