@@ -46,6 +46,13 @@ ollama pull llama3.2-vision
 ## Troubleshooting
 - **Demo Data Showing**: If you see simulated dummy data (like "SIMULATED-..." invoice numbers), the application fell back to a mock simulation because it could not connect to your local Ollama port. Check the **Audit Trail Log** tab to see exactly why the AI extraction failed.
 - **Connection Refused**: Ensure you killed the background system-tray instance of Ollama before running the terminal command.
+- <img width="630" height="365" alt="image-1779716259531" src="https://github.com/user-attachments/assets/904351d5-9c31-4209-a6f0-dc3a483a38fa" />
+<img width="1912" height="946" alt="Pr_1" src="https://github.com/user-attachments/assets/fb043f4b-0760-46e2-a974-6e1aee40eab6" />
+<img width="1917" height="886" alt="Pr_2" src="https://github.com/user-attachments/assets/eb23ef48-89ee-4478-8d31-54db9559c354" />
+<img width="1918" height="926" alt="Pr_3" src="https://github.com/user-attachments/assets/2e014c72-9178-4093-9499-a878b1865f21" />
+<img width="1887" height="947" alt="Pr_4" src="https://github.com/user-attachments/assets/f140ecd9-3de6-445f-aef1-bdeba641cc25" />
+
+
 
 ## Tech Stack
 - **Framework**: Angular 21 (Standalone Components)
