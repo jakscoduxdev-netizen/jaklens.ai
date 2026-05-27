@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-  geminiApiKey: ' '
+  geminiApiKey: process.env['GEMINI_API_KEY'] || ''
 };
